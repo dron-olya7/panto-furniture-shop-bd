@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Reviews | Panto</title>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <main>
+        <!-- Hero -->
+        <section class="page-hero reviews-hero">
+            <div class="container">
+                <h1>Client Reviews</h1>
+                <p>What our customers say about us</p>
+            </div>
+        </section>
+
+        <!-- Все отзывы — ТА ЖЕ СТРУКТУРА что и на главной, но в виде сетки -->
+        <section class="testimonials reviews-page">
+            <div class="container">
+                <div class="testimonials-info">
+                    <p class="testimonials-info__material">All Reviews</p>
+                    <h2>What Our Clients Say</h2>
+                    
+                    <!-- СЕТКА ВМЕСТО СЛАЙДЕРА -->
+                    <div class="reviews-grid" id="reviewsGrid">
+                        <!-- Отзывы будут загружены через JS -->
+                    </div>
+
+                    <div class="testimonials-info-link">
+                        <a href="index.html">Back to Home
+                            <svg width="48" height="24" viewBox="0 0 48 24" fill="none">
+                                <path d="M4.5 12.4005H42M36.6 17.8005C38.0324 15.1739 42 12.4005 42 12.4005C42 12.4005 37.5119 9.44891 36.6 7.00049" stroke="#E58411" stroke-linecap="square"/>
+                            </svg>
+                        </a>
+                        <button class="review-btn" onclick="openReviewForm()">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 5V19M5 12H19" stroke="white" stroke-width="2" stroke-linecap="square"/>
+                            </svg>
+                            Leave a Review
+                        </button>
+                    </div>
+
+                    <!-- Форма отзыва -->
+                    <div class="review-overlay" id="reviewOverlay">
+                        <div class="review-modal">
+                            <div class="review-modal-header">
+                                <h3>Write a Review</h3>
+                                <button class="review-close" onclick="closeReviewForm()">✕</button>
+                            </div>
+                            <form id="reviewForm" enctype="multipart/form-data">
+                                <div class="form-group">
+                                    <label>Your Photo</label>
+                                    <div class="photo-upload">
+                                        <input type="file" id="photoInput" accept="image/*" onchange="previewPhoto(event)">
+                                        <label for="photoInput" class="photo-label">
+                                            <div class="photo-placeholder" id="photoPlaceholder">
+                                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+                                                    <path d="M12 5V19M5 12H19" stroke="#E58411" stroke-width="2" stroke-linecap="square"/>
+                                                    <circle cx="12" cy="12" r="10" stroke="#E58411" stroke-width="2"/>
+                                                </svg>
+                                                <span>Upload your photo</span>
+                                            </div>
+                                            <div class="photo-preview" id="photoPreview" style="display: none;">
+                                                <img id="previewImage" src="" alt="Your photo">
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Your Name</label>
+                                    <input type="text" id="reviewName" placeholder="Enter your name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Your Role</label>
+                                    <input type="text" id="reviewRole" placeholder="e.g. Designer, Student">
+                                </div>
+                                <div class="form-group">
+                                    <label>Rating</label>
+                                    <div class="stars">
+                                        <span onclick="setStar(1)">☆</span>
+                                        <span onclick="setStar(2)">☆</span>
+                                        <span onclick="setStar(3)">☆</span>
+                                        <span onclick="setStar(4)">☆</span>
+                                        <span onclick="setStar(5)">☆</span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Your Review</label>
+                                    <textarea id="reviewText" rows="4" placeholder="Share your experience..."></textarea>
+                                </div>
+                                <button type="submit" class="submit-review">Submit Review</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <button id="scrollTopBtn" class="scroll-top">
+        <svg width="27" height="27" viewBox="0 0 27 27" fill="none">
+            <path d="M13.4789 21.7393L13.4789 4.52918M19.3485 10.3987C16.4935 8.84176 13.4789 4.52918 13.4789 4.52918C13.4789 4.52918 10.2707 9.40747 7.60938 10.3987" stroke="white" stroke-width="2.17391" stroke-linecap="square"/>
+        </svg>
+    </button>
+
+    <script src="js/loader.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/reviews-loader.js"></script>
+</body>
+</html>

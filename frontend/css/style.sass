@@ -1,0 +1,3362 @@
+@use 'fonts' as *
+
+
+// ==========================================
+// БАЗОВЫЕ СТИЛИ
+// ==========================================
+*, body
+    margin: 0
+    padding: 0
+
+*
+    box-sizing: border-box
+
+p
+    margin: 0
+    padding: 0
+
+.container
+    max-width: 1440px
+    margin: 0 auto
+    padding: 0 80px
+    box-sizing: border-box
+
+// ==========================================
+// HEADER
+// ==========================================
+.header
+    position: fixed
+    top: 0
+    left: 0
+    width: 100%
+    background: transparent
+    padding: 40px 0
+    z-index: 1000
+    backdrop-filter: blur(10px)
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05)
+    transition: background 0.3s ease, backdrop-filter 0.3s ease
+
+    .container
+        display: flex
+        justify-content: space-between
+        align-items: center
+
+    &.scrolled
+        .logo a
+            color: #1E1E1E
+            text-decoration: none
+            transition: .5s
+
+            &:hover
+                color: #E58411
+
+        .nav a
+            color: #1E1E1E
+
+            svg path
+                fill: #1E1E1E
+
+            &::after
+                background: #E58411
+
+            &:hover
+                color: #E58411
+
+        .dropdown-trigger
+            color: #1E1E1E
+
+            svg path
+                fill: #1E1E1E
+
+        .dropdown:hover .dropdown-trigger svg path
+            fill: #E58411
+
+        .dropdown-menu li a
+            border-bottom: none
+
+            &::after
+                content: none
+                height: 0
+
+        .busket
+            svg path
+                fill: #1E1E1E
+                transition: fill 0.3s ease
+
+            &:hover svg path
+                fill: #E58411
+
+        .burger-menu span
+            background: #1E1E1E  // Меняем цвет на темный когда хедер скроллится
+
+        .burger-menu.active span
+            background: #1E1E1E
+
+// ==========================================
+// LOGO
+// ==========================================
+.logo a
+    font-family: $Gilroy-Bold
+    font-size: 28px
+    line-height: 33px
+    letter-spacing: 0.01em
+    text-transform: capitalize
+    color: #FFFFFF
+    text-decoration: none
+    transition: color 0.3s ease
+
+    &:hover
+        color: #E58411
+
+// ==========================================
+// NAVIGATION
+// ==========================================
+.nav
+    display: flex
+    gap: 64px
+
+    a
+        position: relative
+        font-family: $Gilroy-Medium
+        font-size: 18px
+        line-height: 21px
+        color: #FFFFFF
+        text-decoration: none
+        padding-bottom: 2px
+        transition: color 0.3s ease
+
+        &:hover
+            color: #E58411
+
+        svg path
+            transition: fill 0.3s ease
+
+        &::after
+            content: ''
+            position: absolute
+            bottom: 0
+            left: 50%
+            width: 100%
+            height: 1px
+            background: #E58411
+            transform: translateX(-50%) scaleX(0)
+            transition: transform 0.3s ease, background 0.3s ease
+
+        &:hover::after
+            transform: translateX(-50%) scaleX(1)
+
+// ==========================================
+// DROPDOWN
+// ==========================================
+.dropdown
+    position: relative
+    display: inline-block
+
+    &:hover,
+    &:active
+        .dropdown-trigger
+            color: #E58411 !important
+
+            svg path
+                fill: #E58411
+
+.dropdown-trigger
+    display: flex
+    align-items: center
+    gap: 8px
+    font-family: $Gilroy-Medium
+    font-size: 18px
+    line-height: 21px
+    color: #FFFFFF
+    text-decoration: none
+    cursor: pointer
+    transition: color 0.3s ease
+
+    svg
+        transition: transform 0.5s
+
+        path
+            transition: fill 0.3s ease
+
+.dropdown:hover .dropdown-trigger svg
+    transform: rotate(180deg)
+
+    path
+        fill: #E58411
+
+.dropdown-menu
+    position: absolute
+    top: 100%
+    left: 0
+    min-width: 180px
+    margin-top: 10px
+    padding: 10px 0
+    list-style: none
+    background: white
+    border-radius: 12px
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1)
+    opacity: 0
+    visibility: hidden
+    transform: translateY(-10px)
+    z-index: 100
+    transition: opacity 0.5s ease, visibility 0.5s ease, transform 0.5s ease
+
+.dropdown:hover .dropdown-menu
+    opacity: 1
+    visibility: visible
+    transform: translateY(0)
+
+.dropdown-menu li a
+    display: block
+    padding: 8px 20px
+    color: #333
+    text-decoration: none
+    transition: background 0.2s ease
+
+    &::after
+        background: none
+
+    &:hover
+        background: #f5f5f5
+
+// ==========================================
+// ХЕДЕР - правые элементы
+// ==========================================
+.header-actions
+    display: flex
+    align-items: center
+    gap: 20px
+
+// ==========================================
+// БУРГЕР-МЕНЮ
+// ==========================================
+.burger-menu
+    display: none  // Скрыт на десктопе
+    flex-direction: column
+    justify-content: space-between
+    width: 28px
+    height: 20px
+    background: none
+    border: none
+    cursor: pointer
+    padding: 0
+    z-index: 1001
+
+    span
+        display: block
+        width: 100%
+        height: 2px
+        background: #FFFFFF
+        border-radius: 2px
+        transition: all 0.3s ease
+        transform-origin: center
+
+    &.active
+        span:nth-child(1)
+            transform: translateY(9px) rotate(45deg)
+        
+        span:nth-child(2)
+            opacity: 0
+            transform: scaleX(0)
+        
+        span:nth-child(3)
+            transform: translateY(-9px) rotate(-45deg)
+
+// ==========================================
+// КОРЗИНА (всегда видна)
+// ==========================================
+.busket
+    display: flex
+    align-items: center
+
+    svg path
+        transition: .5s
+
+    &:hover svg path
+        fill: #E58411
+
+// ==========================================
+// ОВЕРЛЕЙ
+// ==========================================
+.nav-overlay
+    position: fixed
+    top: 0
+    left: 0
+    width: 100%
+    height: 100%
+    background: rgba(0, 0, 0, 0.5)
+    z-index: 999
+    opacity: 0
+    visibility: hidden
+    transition: all 0.3s ease
+
+    &.active
+        opacity: 1
+        visibility: visible
+
+// ==========================================
+// HERO (PANTO)
+// ==========================================
+.panto
+    position: relative
+    height: 984px
+    padding-top: 100px
+    background-image: url(../image/background.png)
+    background-repeat: no-repeat
+    background-position: bottom
+    background-size: cover
+
+    .container
+        display: flex
+        flex-direction: column
+        align-items: center
+
+h1
+    margin: 0 0 14px
+    padding: 58px 0 0
+    font-family: $Gilroy-Bold
+    font-size: 80px
+    line-height: 130%
+    text-align: center
+    letter-spacing: -0.01em
+    color: #FFFFFF
+
+.panto_desc
+    margin-bottom: 45px
+
+    p
+        font-family: $Gilroy-Regular
+        font-size: 24px
+        line-height: 160%
+        text-align: center
+        color: #FFFFFF
+        opacity: 0.8
+
+// ==========================================
+// HOTSPOTS & TOOLTIPS
+// ==========================================
+.panto-hotspots
+    position: absolute
+    top: 0
+    left: 0
+    width: 100%
+    height: 100%
+    pointer-events: none
+
+    .hotspot
+        position: absolute
+        width: 32px
+        height: 32px
+        pointer-events: auto
+        cursor: pointer
+        z-index: 10
+
+        &:nth-child(1)
+            top: 60% 
+            left: 20%
+
+        &:nth-child(2)
+            top: 66% 
+            left: 7%
+
+        &:nth-child(3)
+            top: 69% 
+            left: 55%
+
+        &:nth-child(4)
+            top: 73% 
+            left: 95%
+        
+        background: rgba(255, 255, 255, 0.15)
+        backdrop-filter: blur(4px)
+        -webkit-backdrop-filter: blur(4px)
+        border: 1px solid rgba(255, 255, 255, 0.4)
+        border-radius: 50%
+        display: flex
+        justify-content: center
+        align-items: center
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.1)
+        transition: all 0.3s ease // Меняем на all, чтобы плавно менялись все свойства
+
+        // Убираем жестко закодированные top/left при наведении
+        &:hover
+            width: 56px
+            height: 56px
+            // Используем transform вместо top/left для центрирования
+            transform: translate(-12px, -12px) // Сдвигаем на половину разницы размеров
+            background: rgba(255, 255, 255, 0.25)
+
+        .hotspot-dot
+            position: relative
+            top: auto
+            left: auto
+            width: 12px
+            height: 12px
+            border-radius: 50%
+            background: #fff
+            transition: transform 0.3s ease // Добавляем плавность для точки
+
+            &::after
+                content: ''
+                width: 4px
+                height: 4px
+                background: white
+                border-radius: 50%
+                box-shadow: 0 0 4px rgba(0,0,0,0.2)
+
+        &:hover .hotspot-dot
+            transform: scale(1.5)
+
+        .tooltip
+            position: absolute
+            bottom: calc(100% + 10px)
+            left: 53%
+            transform: translateX(-50%) translateY(10px)
+            
+            background-image: url("data:image/svg+xml,%3Csvg width='112' height='56' viewBox='0 0 112 56' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3CforeignObject x='-8' y='-8' width='128' height='71.9556'%3E%3Cdiv xmlns='http://www.w3.org/1999/xhtml' style='backdrop-filter:blur(4px);clip-path:url(%23bgblur_0_48_42_clip_path);height:100%25;width:100%25'%3E%3C/div%3E%3C/foreignObject%3E%3Cg data-figma-bg-blur-radius='8'%3E%3Cmask id='path-1-inside-1_48_42' fill='white'%3E%3Cpath d='M88 0C101.255 0 112 10.7452 112 24C112 37.2548 101.255 48 88 48H71.0824C68.0662 48 65.2443 49.4885 63.5412 51.9778C59.9125 57.2815 52.0875 57.2815 48.4588 51.9778C46.7557 49.4885 43.9338 48 40.9176 48H24C10.7452 48 0 37.2548 0 24C0 10.7452 10.7452 0 24 0H88Z'/%3E%3C/mask%3E%3Cpath d='M88 0C101.255 0 112 10.7452 112 24C112 37.2548 101.255 48 88 48H71.0824C68.0662 48 65.2443 49.4885 63.5412 51.9778C59.9125 57.2815 52.0875 57.2815 48.4588 51.9778C46.7557 49.4885 43.9338 48 40.9176 48H24C10.7452 48 0 37.2548 0 24C0 10.7452 10.7452 0 24 0H88Z' fill='white' fill-opacity='0.2'/%3E%3Cpath d='M24 48V48.8615V48.8615V48ZM48.4588 51.9778L47.7478 52.4643L48.4588 51.9778ZM63.5412 51.9778L64.2522 52.4643L63.5412 51.9778ZM88 0V0.861538C100.779 0.861538 111.138 11.221 111.138 24H112H112.862C112.862 10.2694 101.731 -0.861538 88 -0.861538V0ZM112 24H111.138C111.138 36.779 100.779 47.1385 88 47.1385V48V48.8615C101.731 48.8615 112.862 37.7306 112.862 24H112ZM88 48V47.1385H71.0824V48V48.8615H88V48ZM40.9176 48V47.1385H24V48V48.8615H40.9176V48ZM24 48V47.1385C11.221 47.1385 0.861538 36.779 0.861538 24H0H-0.861538C-0.861538 37.7306 10.2694 48.8615 24 48.8615V48ZM0 24H0.861538C0.861538 11.221 11.221 0.861538 24 0.861538V0V-0.861538C10.2694 -0.861538 -0.861538 10.2694 -0.861538 24H0ZM24 0V0.861538H88V0V-0.861538H24V0ZM48.4588 51.9778L49.1699 51.4913C47.3061 48.7673 44.2182 47.1385 40.9176 47.1385V48V48.8615C43.6494 48.8615 46.2052 50.2097 47.7478 52.4643L48.4588 51.9778ZM63.5412 51.9778L62.8301 51.4913C59.5436 56.2949 52.4564 56.2949 49.1699 51.4913L48.4588 51.9778L47.7478 52.4643C51.7186 58.268 60.2814 58.268 64.2522 52.4643L63.5412 51.9778ZM71.0824 48V47.1385C67.7818 47.1385 64.6939 48.7673 62.8301 51.4913L63.5412 51.9778L64.2522 52.4643C65.7948 50.2097 68.3506 48.8615 71.0824 48.8615V48Z' fill='white' fill-opacity='0.6' mask='url(%23path-1-inside-1_48_42)'/%3E%3C/g%3E%3Cdefs%3E%3CclipPath id='bgblur_0_48_42_clip_path' transform='translate(8 8)'%3E%3Cpath d='M88 0C101.255 0 112 10.7452 112 24C112 37.2548 101.255 48 88 48H71.0824C68.0662 48 65.2443 49.4885 63.5412 51.9778C59.9125 57.2815 52.0875 57.2815 48.4588 51.9778C46.7557 49.4885 43.9338 48 40.9176 48H24C10.7452 48 0 37.2548 0 24C0 10.7452 10.7452 0 24 0H88Z'/%3E%3C/clipPath%3E%3C/defs%3E%3C/svg%3E")
+            background-size: 100% 100%
+            background-repeat: no-repeat
+            background-position: center bottom
+            border: none
+            border-radius: 0
+            padding: 12px 12px 17px 12px
+            display: flex
+            gap: 8px
+            align-items: center
+            opacity: 0
+            visibility: hidden
+            transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94)
+            white-space: nowrap
+
+        &:hover .tooltip
+            opacity: 1
+            visibility: visible
+            transform: translateX(-50%) translateY(0)
+
+        .color-btn
+            width: 16px
+            height: 16px
+            border-radius: 50%
+            border: 2px solid #fff
+            cursor: pointer
+            transition: all 0.2s
+            position: relative
+
+            &:hover
+                transform: scale(1.15)
+
+            &.color-orange
+                background-color: #E58411
+
+            &.color-teal
+                background-color: #1abc9c
+
+            &.color-white
+                background-color: #7C7C7C
+
+            &.active
+                &::after
+                    content: ''
+                    position: absolute
+                    top: 50%
+                    left: 50%
+                    width: 7px
+                    height: 3px
+                    border-left: 1.5px solid white
+                    border-bottom: 1.5px solid white
+                    transform: translate(-50%, -60%) rotate(-45deg)
+    
+
+// ==========================================
+// SEARCH INPUT
+// ==========================================
+.input-wrapper
+    position: relative
+    display: inline-block
+
+.input-with-svg
+    display: flex
+    align-items: center
+    justify-content: space-between
+    width: 344px
+    height: 56px
+    padding: 8px 8px 8px 20px
+    gap: 10px
+    box-sizing: border-box
+    background: rgba(255, 255, 255, 0.15)
+    border: 0.861538px solid rgba(255, 255, 255, 0.6)
+    border-radius: 42px
+    outline: none
+    backdrop-filter: blur(4px)
+    font-family: $Gilroy-Regular
+    font-size: 18px
+    color: #FFFFFF
+
+    &::placeholder
+        font-family: $Gilroy-Regular
+        font-size: 18px
+        color: #FFFFFF
+
+.input-icon
+    position: absolute
+    top: 50%
+    right: 8px
+    transform: translateY(-50%)
+    pointer-events: none
+
+    svg
+        display: block
+        width: 40px
+        height: 40px
+
+// ==========================================
+// CHOOSE (WHY CHOOSING US)
+// ==========================================
+.choose
+    padding: 120px 0
+
+    .container
+        display: flex
+        justify-content: space-between
+        align-items: center
+
+h2
+    margin: 0
+    padding: 0
+    font-family: $Gilroy-Bold
+    font-size: 42px
+    line-height: 49px
+    color: #1E1E1E
+
+.choose-title-adapt
+    display: none
+
+.choose-cards
+    display: flex
+    gap: 28px
+    flex-wrap: wrap
+
+    .choose-card
+        .card-text-full
+            max-height: 0
+            margin: 0
+            overflow: hidden
+            opacity: 0
+            transition: max-height 0.5s ease, opacity 0.5s ease, margin 0.5s ease
+
+            p
+                margin: 0
+                font-family: $Gilroy-Regular
+                font-size: 16px
+                line-height: 185%
+                color: #1E1E1E
+
+            &.open
+                max-height: 500px
+                margin: 0 0 14px 0
+                opacity: 1
+
+.choose-card
+    h3
+        margin-bottom: 20px
+        font-family: $Gilroy-Bold
+        font-size: 24px
+        line-height: 28px
+        color: #1E1E1E
+
+    p
+        width: 284px
+        margin-bottom: 14px
+        font-family: $Gilroy-Regular
+        font-size: 16px
+        line-height: 185%
+        color: #1E1E1E
+
+    a
+        display: flex
+        align-items: center
+        gap: 13px
+        font-family: $Gilroy-Medium
+        font-size: 14px
+        line-height: 185%
+        color: #E58411
+        text-decoration: none
+        cursor: pointer
+        transition: color 0.5s ease
+
+        svg
+            transition: transform 0.5s ease
+
+        &:hover
+            color: #b4690c
+
+            svg
+                transform: translateX(10px)
+
+            svg path
+                stroke: #b4690c
+                transition: stroke 0.5s ease
+
+// ==========================================
+// READ MORE BUTTON
+// ==========================================
+.read-more-btn
+    display: inline-flex
+    align-items: center
+    gap: 13px
+    font-family: $Gilroy-Medium
+    font-size: 14px
+    line-height: 185%
+    color: #E58411
+    text-decoration: none
+    cursor: pointer
+    transition: color 0.3s ease
+
+    svg
+        transition: transform 0.5s ease
+
+    &.active svg
+        transform: rotate(180deg)
+
+    &:hover
+        color: #b4690c
+
+        svg path
+            stroke: #b4690c
+            transition: stroke 0.3s ease
+
+// ==========================================
+// PRODUCTS
+// ==========================================
+.products
+    padding: 120px 0
+    background: #F7F7F7
+
+    h2
+        margin-bottom: 32px
+        text-align: center
+
+// ==========================================
+// TABS
+// ==========================================
+.tabs
+    display: flex
+    flex-direction: column
+    align-items: center
+    margin-bottom: 60px
+
+.tabs-header
+    display: flex
+    align-items: center
+    width: 336px
+    margin-bottom: 80px
+    padding: 0 6px
+    background: #EEEEEE
+    border-radius: 44px
+
+.tab-btn
+    width: 84px
+    height: 57px
+    padding: 10px 20px
+    background: none
+    border: none
+    border-bottom: 2px solid transparent
+    font-family: $Gilroy-Medium
+    font-size: 18px
+    color: #1E1E1E
+    cursor: pointer
+    transition: .5s
+
+    &.active
+        display: flex
+        align-items: center
+        justify-content: center
+        width: 84px
+        height: 45px
+        padding: 4px
+        gap: 10px
+        background: #FFFFFF
+        border-radius: 32px
+
+    &:hover
+        height: 45px
+        background: #FFFFFF
+        border-radius: 32px
+
+.tab-pane
+    display: none
+    animation: fadeIn 1s ease
+
+    &.active
+        display: block
+
+@keyframes fadeIn
+    from
+        opacity: 0
+        transform: translateY(10px)
+    to
+        opacity: 1
+        transform: translateY(0)
+
+
+// ==========================================
+// СЛАЙДЕР
+// ==========================================
+.slider
+    position: relative
+    width: 100%
+    max-width: 1200px
+    margin: 0 auto
+    padding: 0 50px
+    box-sizing: border-box
+
+    &-container
+        overflow: hidden
+        width: 100%
+
+    &-track
+        display: flex
+        transition: transform 0.5s ease
+        will-change: transform
+
+    .slide
+        flex: 0 0 25%  // Базовое значение (будет переопределено JS)
+        padding: 0 10px
+        box-sizing: border-box
+
+    .card
+        display: flex
+        flex-direction: column
+        background: #FAFAFA
+        border-radius: 20px
+
+        &-image
+            display: flex
+            align-items: center
+            justify-content: center
+            height: 289px
+
+            img
+                padding: 0 25px 33px
+                max-width: 100%
+                height: auto
+
+    &-btn
+        position: absolute
+        top: 50%
+        transform: translateY(-50%)
+        z-index: 10
+        display: flex
+        align-items: center
+        justify-content: center
+        width: 40px
+        height: 40px
+        background: white
+        border: none
+        border-radius: 50%
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1)
+        cursor: pointer
+        transition: all 0.3s ease
+
+        &:hover
+            background: #E58411
+
+            svg path
+                stroke: white
+
+        &.prev
+            left: 40px
+
+        &.next
+            right: 40px
+
+        &.hidden
+            display: none 
+
+
+// ==========================================
+// CARD
+// ==========================================
+.card
+    border-radius: 20px 20px 0 0
+
+    &-desc
+        padding: 14px 22px 28px 22px
+        background: #FFFFFF
+        border-radius: 0 0 20px 20px
+
+        p
+            margin-bottom: 6px
+            font-family: $Inter-Regular
+            font-weight: 400
+            font-size: 16.7554px
+            line-height: 20px
+            color: #8D8D8D
+
+        h4
+            margin: 0 0 6px 0
+            font-family: $Inter-Semibold
+            font-weight: 600
+            font-size: 21.3251px
+            line-height: 26px
+            text-transform: capitalize
+            color: #0D1B39
+
+    &-stars
+        margin-bottom: 37px
+
+    &-cost
+        display: flex
+        justify-content: space-between
+        align-items: center
+
+        p
+            margin: 0
+            font-family: $Inter-Semibold
+            font-weight: 600
+            font-size: 21.3251px
+            line-height: 26px
+            color: #0D1B39
+
+            span
+                font-weight: 600
+                font-size: 16px
+                line-height: 18px
+                color: #0D1B39
+
+// ==========================================
+// PLUS BUTTON
+// ==========================================
+.plus-btn
+    display: flex
+    align-items: center
+    justify-content: center
+    width: 48.74px
+    height: 48.74px
+    padding: 12.1858px
+    gap: 15.23px
+    background: #0D1B39
+    border: none
+    border-radius: 31px
+    cursor: pointer
+    transition: .5s
+
+    &:hover
+        background: #E58411
+
+// ==========================================
+// VIEW ALL
+// ==========================================
+.view_all
+    display: flex
+    justify-content: center
+
+    a
+        display: flex
+        align-items: center
+        gap: 11px
+        padding: 12px 30px
+        font-family: $Gilroy-Medium
+        font-size: 18px
+        line-height: 185%
+        color: #E58411
+        text-decoration: none
+        border: 1px solid #E58411
+        border-radius: 20px
+
+        svg
+            transition: transform 0.5s ease
+
+        &:hover
+            color: #b4690c
+            border-color: #b4690c
+
+            svg
+                transform: translateX(10px)
+
+            svg path
+                stroke: #b4690c
+                transition: stroke 0.5s ease
+
+// ==========================================
+// PROVIDE
+// ==========================================
+.provide
+    padding: 120px 0 60px 0
+
+    &-desc
+        overflow: hidden  // Вместо display: flex
+        // Убираем gap: 80px
+
+        .provide-img
+            float: left
+            //width: 45%  // Ширина картинки
+            margin-right: 80px
+
+            img
+               // width: 84%
+                display: block
+                border-radius: 20px
+
+    &-info
+        // Убираем max-width: 556px
+        // Убираем padding-top: 83px
+        padding-top: 83px
+        padding-right: 90px
+        // padding-left: 80px
+        // padding-right: 141px
+        // НЕТ overflow: hidden!
+
+        .card-text-full
+            max-height: 0
+            margin: 0
+            overflow: hidden  // Для скрытия
+            opacity: 0
+            transition: max-height 0.5s ease, opacity 0.5s ease, margin 0.5s ease
+
+            p
+                margin: 0
+                font-family: $Gilroy-Regular
+                font-size: 18px
+                line-height: 185%
+                color: #1E1E1E
+                margin-bottom: 20px
+
+            &.open
+                max-height: 500px
+                margin: 24px 0
+                opacity: 1
+                overflow: visible  // КЛЮЧЕВОЕ! Чтобы текст обтекал
+
+        .provide-info__exper
+            margin-bottom: 20px
+            font-family: $Gilroy-Semibold
+            font-size: 18px
+            line-height: 21px
+            letter-spacing: 0.175em
+            text-transform: uppercase
+            color: #E58411
+
+        h2
+            margin-bottom: 20px
+            font-family: $Gilroy-Bold
+            font-size: 42px
+            line-height: 49px
+            text-transform: capitalize
+            color: #1E1E1E
+
+        p
+            margin-bottom: 24px
+            font-family: $Gilroy-Regular
+            font-size: 18px
+            line-height: 185%
+            color: #1E1E1E
+            opacity: 0.8
+
+        a
+            display: inline-flex  // Меняем на inline-flex
+            align-items: center
+            gap: 11px
+            font-family: $Gilroy-Medium
+            font-size: 14px
+            line-height: 185%
+            color: #E58411
+            text-decoration: none
+
+            svg
+                transition: transform 0.5s ease
+
+            &:hover
+                color: #b4690c
+
+                svg
+                    transform: translateX(10px)
+
+                svg path
+                    stroke: #b4690c
+                    transition: stroke 0.5s ease
+
+// ==========================================
+// MATERIALS
+// ==========================================
+.materials
+    padding: 60px 0
+
+    .materials-desc
+        overflow: hidden  // Очистка float
+        position: relative
+
+        .materials-img
+            float: right  // Картинка справа
+            width: 45%
+            margin-left: 106px
+            //margin-right: -80px  // Прижимаем к правому краю
+
+            img
+                width: 100%
+                display: block
+                border-radius: 20px
+
+        .container
+            max-width: 1440px
+            margin: 0 auto
+            padding: 0 80px
+
+            .materials-info
+                padding-top: 124px
+                // НЕТ max-width: 556px!
+                // НЕТ overflow: hidden!
+
+                .card-text-full
+                    max-height: 0
+                    margin: 0
+                    overflow: hidden
+                    opacity: 0
+                    transition: max-height 0.5s ease, opacity 0.5s ease, margin 0.5s ease
+
+                    p
+                        margin: 0
+                        font-family: $Gilroy-Regular
+                        font-size: 18px
+                        line-height: 185%
+                        color: #1E1E1E
+                        margin-bottom: 20px
+
+                    &.open
+                        max-height: 500px
+                        margin: 24px 0
+                        opacity: 1
+                        overflow: visible  // КЛЮЧЕВОЕ!
+
+                .materials-info__material
+                    margin-bottom: 20px
+                    font-family: $Gilroy-Semibold
+                    font-size: 18px
+                    line-height: 21px
+                    letter-spacing: 0.175em
+                    text-transform: uppercase
+                    color: #E58411
+
+                h2
+                    margin-bottom: 20px
+                    font-family: $Gilroy-Bold
+                    font-size: 42px
+                    line-height: 49px
+                    text-transform: capitalize
+                    color: #1E1E1E
+                    padding-right: 848px
+
+                p
+                    margin-bottom: 24px
+                    font-family: $Gilroy-Regular
+                    font-size: 18px
+                    line-height: 185%
+                    color: #1E1E1E
+                    opacity: 0.8
+
+                a
+                    display: inline-flex
+                    align-items: center
+                    gap: 11px
+                    font-family: $Gilroy-Medium
+                    font-size: 14px
+                    line-height: 185%
+                    color: #E58411
+                    text-decoration: none
+
+                    svg
+                        transition: transform 0.5s ease
+
+                    &:hover
+                        color: #b4690c
+
+                        svg
+                            transform: translateX(10px)
+
+                        svg path
+                            stroke: #b4690c
+                            transition: stroke 0.5s ease
+// ==========================================
+// TESTIMONIALS
+// ==========================================
+.testimonials
+    padding: 60px 0 0
+
+    .testimonials-info__material
+        margin-bottom: 20px
+        font-family: $Gilroy-Semibold
+        font-size: 18px
+        line-height: 21px
+        letter-spacing: 0.175em
+        text-transform: uppercase
+        color: #E58411
+        text-align: center
+
+    h2
+        margin-bottom: 60px
+        text-align: center
+
+    &-slider
+        position: relative
+        max-width: 1200px
+        margin: 0 auto
+        //padding: 0 60px
+
+    &-container
+        overflow: hidden
+
+    &-track
+        display: flex
+        gap: 30px
+        transition: transform 0.5s ease
+        will-change: transform
+
+    .testimonial-slide
+        flex: 0 0 calc(33.333% - 20px)
+        min-width: 0
+
+    .testimonial-card
+        height: 476px
+        display: flex
+        align-items: flex-end
+        border-radius: 18px
+        box-shadow: 0px 12px 15px #D7CBC0
+        background-size: cover
+        background-position: center
+
+        &-info
+            width: 100%
+            margin: 0 18px 18px
+            padding: 9px 0 0
+            //background-image: url('../image/review/back-review.svg')
+            background: #fff
+            background-repeat: no-repeat
+            background-position: top
+            background-size: cover
+            border-radius: 18px
+
+            &__img
+                display: flex
+                justify-content: center
+                margin-bottom: 13px
+
+                img
+                    width: 50px
+                    height: 50px
+                    border-radius: 50%
+                    object-fit: cover
+                    box-shadow: 0px 5px 15px #C7C3BB
+
+                .avatar-placeholder
+                    width: 60px
+                    height: 60px
+                    border-radius: 50%
+                    background: #E58411
+                    display: flex
+                    align-items: center
+                    justify-content: center
+                    color: #fff
+                    font-family: $Gilroy-Bold
+                    font-size: 22px
+                    font-weight: 700
+                    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.15)
+                    border: 3px solid #fff
+                    margin: 0 auto
+                    user-select: none
+                    flex-shrink: 0
+
+            &-name
+                display: flex
+                flex-direction: column
+                align-items: center
+                gap: 6px
+                margin-bottom: 22px
+
+                h4
+                    margin: 0
+                    font-family: $Gilroy-Bold
+                    font-size: 18px
+                    line-height: 21px
+                    text-transform: capitalize
+                    color: #1E1E1E
+
+                p
+                    margin: 0
+                    font-family: $Gilroy-Regular
+                    font-size: 12px
+                    line-height: 14px
+                    color: #1E1E1E
+                    opacity: 0.8
+
+        .testimonial-text
+            padding: 0 30px
+            margin-bottom: 22px
+            font-family: $Gilroy-Regular
+            font-size: 14px
+            line-height: 160%
+            text-align: center
+            color: #1E1E1E
+            opacity: 0.8
+            display: -webkit-box
+            -webkit-line-clamp: 2
+            -webkit-box-orient: vertical
+            overflow: hidden
+            text-overflow: ellipsis
+            max-height: 4.8em
+            line-height: 1.6
+
+        .review-stars
+            display: flex
+            justify-content: center
+            gap: 7px
+            padding-bottom: 17px
+
+    .testimonial-slide:nth-child(1) .testimonial-card
+        background-image: url('../image/review/review-1.png')
+
+    .testimonial-slide:nth-child(2) .testimonial-card
+        background-image: url('../image/review/review-2.png')
+
+    .testimonial-slide:nth-child(3) .testimonial-card
+        background-image: url('../image/review/review-3.png')
+
+    .testimonial-slide:nth-child(4) .testimonial-card
+        background-image: url('../image/review/review-2.png')
+
+    .testimonials-btn
+        position: absolute
+        top: 40%
+        transform: translateY(-50%)
+        z-index: 10
+        display: flex
+        align-items: center
+        justify-content: center
+        width: 50px
+        height: 50px
+        background: #FFFFFF
+        border: none
+        border-radius: 50%
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1)
+        cursor: pointer
+        transition: all 0.3s ease
+
+        &:hover
+            background: #E58411
+
+            svg path
+                stroke: #FFFFFF
+
+        &.prev
+            left: -6%
+
+        &.next
+            right: -6%
+
+        &.hidden
+            display: none
+
+    .testimonials-info-link
+        display: flex
+        justify-content: center
+        gap: 20px
+        flex-wrap: wrap
+        margin-top: 60px
+        margin-bottom: 120px
+
+        a
+            display: flex
+            align-items: center
+            gap: 11px
+            padding: 12px 30px
+            font-family: $Gilroy-Medium
+            font-size: 18px
+            line-height: 185%
+            color: #E58411
+            text-decoration: none
+            border: 1px solid #E58411
+            border-radius: 20px
+            transition: all 0.3s ease
+
+            svg
+                transition: transform 0.5s ease
+
+            &:hover
+                color: #b4690c
+                border-color: #b4690c
+
+                svg
+                    transform: translateX(10px)
+
+                svg path
+                    stroke: #b4690c
+
+        .review-btn
+            display: flex
+            align-items: center
+            gap: 11px
+            padding: 8px 30px
+            font-family: $Gilroy-Medium
+            font-size: 18px
+            line-height: 185%
+            color: #FFFFFF
+            background: #E58411
+            border: none
+            border-radius: 20px
+            cursor: pointer
+            transition: all 0.3s ease
+
+            svg
+                transition: transform 0.5s ease
+
+            &:hover
+                background: #b4690c
+
+    // ==========================================
+    // ФОРМА ОТЗЫВА
+    // ==========================================
+    .review-overlay
+        display: none
+        position: fixed
+        top: 0
+        left: 0
+        width: 100%
+        height: 100%
+        background: rgba(0, 0, 0, 0.5)
+        z-index: 2000
+        justify-content: center
+        align-items: center
+
+        &.active
+            display: flex
+
+    .review-modal
+        background: #FFFFFF
+        padding: 40px
+        border-radius: 24px
+        max-width: 500px
+        width: 90%
+        max-height: 90vh
+        overflow-y: auto
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3)
+        animation: slideUp 0.3s ease
+
+        .review-modal-header
+            display: flex
+            justify-content: space-between
+            align-items: center
+            margin-bottom: 24px
+
+            h3
+                margin: 0
+                font-family: $Gilroy-Bold
+                font-size: 24px
+                color: #1E1E1E
+
+            .review-close
+                background: none
+                border: none
+                font-size: 24px
+                cursor: pointer
+                color: #666
+                transition: color 0.3s ease
+
+                &:hover
+                    color: #E58411
+
+        .form-group
+            margin-bottom: 20px
+
+            label
+                display: block
+                margin-bottom: 8px
+                font-family: $Gilroy-Medium
+                font-size: 14px
+                color: #1E1E1E
+
+            input,
+            textarea
+                width: 100%
+                padding: 12px 16px
+                border: 1px solid #E5E5E5
+                border-radius: 12px
+                font-family: $Gilroy-Regular
+                font-size: 16px
+                color: #1E1E1E
+                box-sizing: border-box
+                transition: border-color 0.3s ease
+
+                &:focus
+                    outline: none
+                    border-color: #E58411
+
+                &::placeholder
+                    color: #B0B0B0
+
+            textarea
+                resize: vertical
+                min-height: 100px
+
+        .stars
+            display: flex
+            gap: 8px
+
+            span
+                font-size: 32px
+                cursor: pointer
+                color: #ddd
+                transition: color 0.3s ease
+
+                &.active
+                    color: #F6973F
+
+                &:hover
+                    color: #F6973F
+
+        .submit-review
+            width: 100%
+            padding: 14px
+            font-family: $Gilroy-Semibold
+            font-size: 16px
+            color: #FFFFFF
+            background: #E58411
+            border: none
+            border-radius: 12px
+            cursor: pointer
+            transition: background 0.3s ease
+
+            &:hover
+                background: #b4690c
+
+    @keyframes slideUp
+        from
+            opacity: 0
+            transform: translateY(30px)
+        to
+            opacity: 1
+            transform: translateY(0)
+
+// ==========================================
+// ФОТО В ФОРМЕ (вне .testimonials)
+// ==========================================
+.photo-upload
+    input[type="file"]
+        display: none
+
+    .photo-label
+        display: flex
+        justify-content: center
+        align-items: center
+        width: 100%
+        min-height: 120px
+        border: 2px dashed #E5E5E5
+        border-radius: 12px
+        cursor: pointer
+        transition: all 0.3s ease
+        padding: 20px
+
+        &:hover
+            border-color: #E58411
+            background: rgba(229, 132, 17, 0.05)
+
+    .photo-placeholder
+        display: flex
+        flex-direction: column
+        align-items: center
+        gap: 10px
+        color: #666
+        
+        span
+            font-family: $Gilroy-Medium
+            font-size: 14px
+
+    .photo-preview
+        width: 80px
+        height: 80px
+        border-radius: 50%
+        overflow: hidden
+        border: 3px solid #E58411
+        
+        img
+            width: 100%
+            height: 100%
+            object-fit: cover
+// ==========================================
+// FOOTER
+// ==========================================
+footer
+    background: #F7F7F7
+
+    .container-footer
+        max-width: 1440px
+        margin: 0 auto
+        padding: 0 80px
+        box-sizing: border-box
+
+        &-info
+            display: flex
+            gap: 110px
+            padding: 120px 0
+
+            &-description
+                width: 293px
+                margin-right: 42px
+
+                &-logo
+                    margin-bottom: 29px
+                    font-family: $Gilroy-Bold
+                    font-size: 28px
+                    line-height: 33px
+                    letter-spacing: 0.01em
+                    text-transform: capitalize
+                    color: #1E1E1E
+
+                &-desc
+                    font-family: $Gilroy-Medium
+                    font-size: 15px
+                    line-height: 160%
+                    color: #1E1E1E
+                    opacity: 0.8
+
+            &-desc
+                width: 133px
+
+                p
+                    margin-bottom: 20px
+                    font-family: $DM-Sans-Regular
+                    font-weight: 400
+                    font-size: 17px
+                    line-height: 22px
+                    letter-spacing: -0.231818px
+                    color: #F6973F
+
+                &-link
+                    display: flex
+                    flex-direction: column
+                    gap: 16px
+
+                    a
+                        display: flex
+                        align-items: center
+                        gap: 10px
+                        font-family: $Gilroy-Medium
+                        font-size: 15px
+                        line-height: 160%
+                        color: #1E1E1E
+                        text-decoration: none
+                        opacity: 0.8
+                        transition: .5s
+
+                        svg path
+                            transition: .5s
+
+                        &:nth-child(1) svg
+                            padding: 0 5px
+
+                        &:hover
+                            color: #E58411
+
+                            svg path
+                                fill: #E58411
+
+        &-link
+            display: flex
+            justify-content: space-between
+            padding-bottom: 56px
+
+            p
+                font-family: $DM-Sans-Regular
+                font-weight: 400
+                font-size: 15px
+                line-height: 20px
+                letter-spacing: -0.204545px
+                color: #1E2833
+                opacity: 0.5
+
+            &-desc
+                display: flex
+                gap: 40px
+
+                a
+                    font-family: $Gilroy-Medium
+                    font-size: 15px
+                    line-height: 160%
+                    color: #1E1E1E
+                    text-decoration: none
+                    opacity: 0.8
+                    transition: .5s
+
+                    &:hover
+                        color: #E58411
+
+// ==========================================
+// SCROLL TO TOP
+// ==========================================
+.scroll-top
+    position: fixed
+    bottom: 40px
+    right: 40px
+    z-index: 999
+    width: 50px
+    height: 50px
+    background: #E58411
+    border: none
+    border-radius: 50%
+    cursor: pointer
+    opacity: 0
+    visibility: hidden
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease
+
+    &.visible
+        opacity: 1
+        visibility: visible
+
+        &::before,
+        &::after
+            content: ''
+            position: absolute
+            top: 50%
+            left: 50%
+            width: 60%
+            height: 60%
+            border-radius: 50%
+            border: 2px solid #E58411
+            transform: translate(-50%, -50%) scale(1)
+            animation: ring 2s ease-out infinite
+            pointer-events: none
+
+        &::after
+            animation-delay: 1s
+
+    &:hover
+        transform: translateY(-2px) scale(1.05)
+        background: #e17b17
+
+        &::before,
+        &::after
+            border-color: #e17b17
+
+    svg
+        position: relative
+        z-index: 1
+        display: block
+        width: 24px
+        height: 24px
+        margin: 0 auto
+
+@keyframes ring
+    0%
+        transform: translate(-50%, -50%) scale(1)
+        opacity: 0.8
+    100%
+        transform: translate(-50%, -50%) scale(2.5)
+        opacity: 0
+
+// ==========================================
+// ABOUT PAGE
+// ==========================================
+.page-hero
+    padding: 180px 0 80px
+    text-align: center
+    background: linear-gradient(135deg, #0D1B39 0%, #1a2d5a 100%)
+
+    h1
+        margin: 0 0 16px
+        font-family: $Gilroy-Bold
+        font-size: 64px
+        color: #FFFFFF
+
+    p
+        margin: 0
+        font-family: $Gilroy-Regular
+        font-size: 20px
+        color: rgba(255,255,255,0.8)
+
+.about-story
+    padding: 100px 0
+
+    .about-grid
+        display: flex
+        gap: 60px
+        align-items: center
+
+        .about-content
+            flex: 1
+
+            .about-tag
+                margin-bottom: 12px
+                font-family: $Gilroy-Semibold
+                font-size: 18px
+                letter-spacing: 0.175em
+                text-transform: uppercase
+                color: #E58411
+
+            h2
+                margin-bottom: 20px
+                font-family: $Gilroy-Bold
+                font-size: 42px
+                line-height: 1.2
+                color: #1E1E1E
+
+            p
+                margin-bottom: 16px
+                font-family: $Gilroy-Regular
+                font-size: 18px
+                line-height: 185%
+                color: #1E1E1E
+                opacity: 0.8
+
+        .about-image
+            flex: 1
+
+            img
+                width: 100%
+                height: auto
+                border-radius: 20px
+
+.about-stats
+    display: flex
+    gap: 40px
+    margin-top: 40px
+
+    .stat-item
+        .stat-number
+            display: block
+            font-family: $Gilroy-Bold
+            font-size: 36px
+            color: #E58411
+
+        .stat-label
+            font-family: $Gilroy-Regular
+            font-size: 14px
+            color: #666
+
+.about-values
+    padding: 80px 0
+    background: #F7F7F7
+
+    .text-center
+        text-align: center
+
+    h2
+        margin-bottom: 60px
+
+.values-grid
+    display: grid
+    grid-template-columns: repeat(4, 1fr)
+    gap: 30px
+
+    .value-card
+        padding: 40px 30px
+        text-align: center
+        background: #FFFFFF
+        border-radius: 20px
+        transition: transform 0.3s ease, box-shadow 0.3s ease
+
+        &:hover
+            transform: translateY(-5px)
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08)
+
+        .value-icon
+            margin-bottom: 20px
+
+        h3
+            margin-bottom: 12px
+            font-family: $Gilroy-Bold
+            font-size: 20px
+            color: #1E1E1E
+
+        p
+            margin: 0
+            font-family: $Gilroy-Regular
+            font-size: 16px
+            line-height: 185%
+            color: #1E1E1E
+            opacity: 0.8
+
+.about-team
+    padding: 100px 0
+
+    .text-center
+        text-align: center
+
+    h2
+        margin-bottom: 60px
+
+.team-grid
+    display: grid
+    grid-template-columns: repeat(4, 1fr)
+    gap: 30px
+
+    .team-card
+        text-align: center
+
+        img
+            width: 100%
+            max-width: 200px
+            height: 200px
+            margin-bottom: 16px
+            object-fit: cover
+            border-radius: 50%
+
+        h4
+            margin-bottom: 4px
+            font-family: $Gilroy-Bold
+            font-size: 18px
+            color: #1E1E1E
+
+        p
+            margin: 0
+            font-family: $Gilroy-Regular
+            font-size: 14px
+            color: #666
+
+// ==========================================
+// CONTACT PAGE
+// ==========================================
+.contact-section
+    padding: 100px 0
+
+.contact-grid
+    display: flex
+    gap: 60px
+
+    .contact-info
+        flex: 1
+
+        .contact-tag
+            margin-bottom: 12px
+            font-family: $Gilroy-Semibold
+            font-size: 18px
+            letter-spacing: 0.175em
+            text-transform: uppercase
+            color: #E58411
+
+        h2
+            margin-bottom: 20px
+            font-family: $Gilroy-Bold
+            font-size: 42px
+            color: #1E1E1E
+
+        > p
+            margin-bottom: 40px
+            font-family: $Gilroy-Regular
+            font-size: 18px
+            line-height: 185%
+            color: #1E1E1E
+            opacity: 0.8
+
+.contact-details
+    display: flex
+    flex-direction: column
+    gap: 24px
+
+    .contact-item
+        display: flex
+        align-items: flex-start
+        gap: 16px
+
+        .contact-icon
+            flex-shrink: 0
+            display: flex
+            align-items: center
+            justify-content: center
+            width: 44px
+            height: 44px
+            background: rgba(229, 132, 17, 0.1)
+            border-radius: 12px
+
+        div
+            h4
+                margin: 0 0 4px
+                font-family: $Gilroy-Semibold
+                font-size: 16px
+                color: #1E1E1E
+
+            p
+                margin: 0
+                font-family: $Gilroy-Regular
+                font-size: 14px
+                color: #666
+
+.contact-form
+    flex: 1
+    padding: 50px
+    background: #FFFFFF
+    border-radius: 20px
+    box-shadow: 0 5px 30px rgba(0,0,0,0.05)
+
+    .form-group
+        margin-bottom: 24px
+
+        label
+            display: block
+            margin-bottom: 8px
+            font-family: $Gilroy-Medium
+            font-size: 14px
+            color: #1E1E1E
+
+        input,
+        textarea
+            width: 100%
+            padding: 14px 18px
+            box-sizing: border-box
+            font-family: $Gilroy-Regular
+            font-size: 16px
+            color: #1E1E1E
+            border: 1px solid #E5E5E5
+            border-radius: 12px
+            transition: border-color 0.3s ease
+
+            &:focus
+                outline: none
+                border-color: #E58411
+
+            &::placeholder
+                color: #B0B0B0
+
+        textarea
+            resize: vertical
+
+.btn-submit
+    width: 100%
+    padding: 16px
+    font-family: $Gilroy-Semibold
+    font-size: 18px
+    color: #FFFFFF
+    background: #E58411
+    border: none
+    border-radius: 12px
+    cursor: pointer
+    transition: background 0.3s ease
+
+    &:hover
+        background: #b4690c
+
+.contact-map
+    padding-bottom: 100px
+
+// ==========================================
+// SHOP PAGE
+// ==========================================
+.shop-section
+    padding: 80px 0 120px
+
+.shop-layout
+    display: flex
+    gap: 40px
+
+.shop-filters
+    flex: 0 0 280px
+    height: fit-content
+    padding: 30px
+    background: #F7F7F7
+    border-radius: 20px
+
+    h3
+        margin: 0 0 24px
+        padding-bottom: 16px
+        font-family: $Gilroy-Bold
+        font-size: 24px
+        color: #1E1E1E
+        border-bottom: 1px solid #E5E5E5
+
+.filter-group
+    margin-bottom: 30px
+
+    h4
+        margin: 0 0 12px
+        font-family: $Gilroy-Semibold
+        font-size: 16px
+        color: #1E1E1E
+
+    label
+        display: flex
+        align-items: center
+        gap: 10px
+        padding: 6px 0
+        font-family: $Gilroy-Regular
+        font-size: 14px
+        color: #1E1E1E
+        opacity: 0.8
+        cursor: pointer
+
+        input[type="checkbox"]
+            width: 16px
+            height: 16px
+            accent-color: #E58411
+
+.price-range
+    input[type="range"]
+        width: 100%
+        accent-color: #E58411
+
+    .price-values
+        display: flex
+        justify-content: space-between
+        margin-top: 8px
+        font-family: $Gilroy-Regular
+        font-size: 14px
+        color: #666
+
+    /* ==========================================
+        PRICE INPUTS
+     ========================================== */
+    .price-inputs 
+        display: flex
+        gap: 15px
+        margin-top: 12px
+        padding-top: 12px
+        border-top: 1px solid #E5E5E5
+        
+
+    .price-input-group 
+        flex: 1
+        display: flex
+        align-items: center
+        gap: 8px        
+
+    .price-input-group label 
+        font-family: 'Gilroy-Medium', sans-serif
+        font-size: 13px
+        color: #666
+        white-space: nowrap
+        
+
+    .price-input-group input[type="number"] 
+        width: 100%
+        padding: 8px 10px
+        font-family: 'Gilroy-Regular', sans-serif
+        font-size: 14px
+        color: #1E1E1E
+        border: 1px solid #E5E5E5
+        border-radius: 8px
+        outline: none
+        transition: border-color 0.3s ease
+        
+
+    .price-input-group input[type="number"]:focus 
+        border-color: #E58411
+        
+
+    .price-input-group input[type="number"]::-webkit-inner-spin-button,
+    .price-input-group input[type="number"]::-webkit-outer-spin-button 
+        -webkit-appearance: none
+        margin: 0
+        
+
+    .price-input-group input[type="number"] 
+        -moz-appearance: textfield
+        
+
+.color-options
+    display: flex
+    flex-wrap: wrap
+    gap: 12px
+
+    .color-dot
+        width: 30px
+        height: 30px
+        border: 2px solid transparent
+        border-radius: 50%
+        cursor: pointer
+        transition: border-color 0.3s ease
+
+        &:hover
+            border-color: #E58411
+
+.btn-filter
+    width: 100%
+    padding: 14px
+    font-family: $Gilroy-Semibold
+    font-size: 16px
+    color: #FFFFFF
+    background: #E58411
+    border: none
+    border-radius: 12px
+    cursor: pointer
+    transition: background 0.3s ease
+
+    &:hover
+        background: #b4690c
+
+.shop-products
+    flex: 1
+
+.shop-header
+    display: flex
+    justify-content: space-between
+    align-items: center
+    margin-bottom: 30px
+
+    .shop-count
+        margin: 0
+        font-family: $Gilroy-Regular
+        font-size: 14px
+        color: #666
+
+    .shop-sort
+        display: flex
+        align-items: center
+        gap: 12px
+
+        label
+            font-family: $Gilroy-Regular
+            font-size: 14px
+            color: #666
+
+        select
+            padding: 8px 16px
+            font-family: $Gilroy-Regular
+            font-size: 14px
+            color: #1E1E1E
+            background: #FFFFFF
+            border: 1px solid #E5E5E5
+            border-radius: 8px
+            cursor: pointer
+
+            &:focus
+                outline: none
+                border-color: #E58411
+
+.products-grid
+    display: grid
+    grid-template-columns: repeat(3, 1fr)
+    gap: 30px
+
+.product-card
+    overflow: hidden
+    background: #FAFAFA
+    border-radius: 20px
+    transition: transform 0.3s ease, box-shadow 0.3s ease
+
+    &:hover
+        transform: translateY(-5px)
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08)
+
+    .product-image
+        position: relative
+        padding: 20px
+        text-align: center
+
+        img
+            width: 100%
+            height: 200px
+            object-fit: contain
+
+        .product-badge
+            position: absolute
+            top: 16px
+            left: 16px
+            padding: 4px 12px
+            font-family: $Gilroy-Semibold
+            font-size: 12px
+            color: #FFFFFF
+            background: #E58411
+            border-radius: 20px
+
+    .product-info
+        padding: 16px 20px 24px
+        background: #FFFFFF
+
+        h4
+            margin: 0 0 8px
+            font-family: $Gilroy-Semibold
+            font-size: 18px
+            color: #1E1E1E
+
+        .product-stars
+            display: flex
+            gap: 4px
+            margin-bottom: 12px
+
+            svg
+                width: 14px
+                height: 14px
+
+        .product-price
+            display: flex
+            justify-content: space-between
+            align-items: center
+
+            .price
+                font-family: $Gilroy-Bold
+                font-size: 20px
+                color: #1E1E1E
+
+            .plus-btn
+                display: flex
+                align-items: center
+                justify-content: center
+                width: 40px
+                height: 40px
+                padding: 0
+
+                svg
+                    width: 16px
+                    height: 16px
+
+.shop-pagination
+    display: flex
+    justify-content: center
+    gap: 10px
+    margin-top: 50px
+
+    .page-btn
+        width: 44px
+        height: 44px
+        font-family: $Gilroy-Medium
+        font-size: 16px
+        color: #1E1E1E
+        background: #FFFFFF
+        border: 1px solid #E5E5E5
+        border-radius: 12px
+        cursor: pointer
+        transition: all 0.3s ease
+
+        &:hover
+            color: #E58411
+            border-color: #E58411
+
+        &.active
+            color: #FFFFFF
+            background: #E58411
+            border-color: #E58411
+
+        &.next
+            width: auto
+            padding: 0 20px
+
+// ==========================================
+// PRODUCT PAGE
+// ==========================================
+.product-breadcrumbs
+    padding: 140px 0 20px
+    font-family: $Gilroy-Regular
+    font-size: 14px
+    color: #666
+
+    a
+        color: #666
+        text-decoration: none
+        transition: color 0.3s ease
+
+        &:hover
+            color: #E58411
+
+    span
+        color: #1E1E1E
+
+.product-detail
+    padding: 20px 0 80px
+
+    &-grid
+        display: flex
+        gap: 60px
+
+.product-images
+    flex: 1
+
+    .product-main-image
+        padding: 40px
+        margin-bottom: 20px
+        text-align: center
+        background: #FAFAFA
+        border-radius: 20px
+
+        img
+            max-width: 100%
+            height: 400px
+            object-fit: contain
+
+    .product-thumbnails
+        display: flex
+        gap: 16px
+
+        img
+            width: 80px
+            height: 80px
+            padding: 10px
+            object-fit: contain
+            background: #FAFAFA
+            border: 2px solid transparent
+            border-radius: 12px
+            cursor: pointer
+            transition: border-color 0.3s ease
+
+            &:hover,
+            &.active
+                border-color: #E58411
+
+.product-info-detail
+    flex: 1
+
+    .product-category
+        margin: 0 0 8px
+        font-family: $Gilroy-Regular
+        font-size: 14px
+        color: #666
+
+    h1
+        margin: 0 0 16px
+        font-family: $Gilroy-Bold
+        font-size: 36px
+        color: #1E1E1E
+
+    .product-rating
+        display: flex
+        align-items: center
+        gap: 12px
+        margin-bottom: 16px
+
+        .product-stars
+            display: flex
+            gap: 4px
+
+            svg
+                width: 18px
+                height: 17px
+
+        .product-reviews
+            font-family: $Gilroy-Regular
+            font-size: 14px
+            color: #666
+
+    .product-price-detail
+        display: flex
+        align-items: center
+        gap: 16px
+        margin-bottom: 20px
+
+        .price-current
+            font-family: $Gilroy-Bold
+            font-size: 32px
+            color: #1E1E1E
+
+        .price-old
+            font-family: $Gilroy-Regular
+            font-size: 20px
+            color: #999
+            text-decoration: line-through
+
+        .price-discount
+            padding: 4px 12px
+            font-family: $Gilroy-Semibold
+            font-size: 14px
+            color: #E58411
+            background: rgba(229, 132, 17, 0.1)
+            border-radius: 20px
+
+    .product-description
+        margin-bottom: 30px
+        font-family: $Gilroy-Regular
+        font-size: 16px
+        line-height: 185%
+        color: #1E1E1E
+        opacity: 0.8
+
+.product-options
+    display: flex
+    flex-direction: column
+    gap: 24px
+    margin-bottom: 32px
+
+    .option-group
+        label
+            display: block
+            margin-bottom: 10px
+            font-family: $Gilroy-Semibold
+            font-size: 14px
+            color: #1E1E1E
+
+        .color-options
+            display: flex
+            gap: 12px
+
+            .color-dot
+                width: 32px
+                height: 32px
+                border: 2px solid transparent
+                border-radius: 50%
+                cursor: pointer
+                transition: border-color 0.3s ease
+
+                &:hover,
+                &.active
+                    border-color: #E58411
+
+        .quantity-selector
+            display: flex
+            align-items: center
+            width: fit-content
+            border: 1px solid #E5E5E5
+            border-radius: 12px
+            overflow: hidden
+
+            .qty-btn
+                width: 44px
+                height: 44px
+                background: none
+                border: none
+                font-size: 20px
+                cursor: pointer
+                transition: background 0.3s ease
+
+                &:hover
+                    background: #F5F5F5
+
+            input
+                width: 60px
+                height: 44px
+                text-align: center
+                font-family: $Gilroy-Medium
+                font-size: 16px
+                color: #1E1E1E
+                border: none
+
+                &:focus
+                    outline: none
+
+.product-actions
+    display: flex
+    gap: 16px
+    margin-bottom: 32px
+
+    .btn-add-to-cart
+        flex: 1
+        display: flex
+        align-items: center
+        justify-content: center
+        gap: 12px
+        padding: 16px 32px
+        font-family: $Gilroy-Semibold
+        font-size: 16px
+        color: #FFFFFF
+        background: #E58411
+        border: none
+        border-radius: 12px
+        cursor: pointer
+        transition: background 0.3s ease
+
+        &:hover
+            background: #b4690c
+
+    .btn-wishlist
+        display: flex
+        align-items: center
+        justify-content: center
+        width: 56px
+        height: 56px
+        background: #FFFFFF
+        border: 1px solid #E5E5E5
+        border-radius: 12px
+        cursor: pointer
+        transition: all 0.3s ease
+
+        &:hover
+            background: #FFF5ED
+            border-color: #E58411
+
+.product-meta
+    padding-top: 24px
+    border-top: 1px solid #E5E5E5
+
+    p
+        margin: 0 0 8px
+        font-family: $Gilroy-Regular
+        font-size: 14px
+        color: #666
+
+        &:last-child
+            margin: 0
+
+        strong
+            color: #1E1E1E
+
+        .in-stock
+            color: #4CAF50
+
+.related-products
+    padding: 60px 0 120px
+    background: #F7F7F7
+
+    h2
+        margin-bottom: 40px
+        font-family: $Gilroy-Bold
+        font-size: 32px
+        color: #1E1E1E
+        text-align: center
+
+    .related-grid
+        display: grid
+        grid-template-columns: repeat(4, 1fr)
+        gap: 30px
+
+// ==========================================
+// АДАПТИВ
+// ==========================================
+@media (min-width: 1920px) 
+    .panto 
+        position: relative
+        height: 1200px // или другая высота для больших экранов
+        padding-top: 120px // можно увеличить отступы
+        background-image: url(../image/background.png)
+        background-repeat: no-repeat
+        background-position: bottom
+        background-size: cover
+
+    .panto-hotspots
+        .hotspot
+            &:nth-child(1)
+                top: 58% 
+                left: 20%
+
+            &:nth-child(2)
+                top: 61% 
+                left: 7%
+
+            &:nth-child(3)
+                top: 67% 
+                left: 55%
+
+            &:nth-child(4)
+                top: 71% 
+                left: 95%
+    
+
+
+@media (min-width: 1781px) and (max-width: 1919px)
+    .panto
+        background-size: cover
+
+    .panto-hotspots
+        .hotspot
+            &:nth-child(1)
+                top: 48% 
+                left: 21%
+
+            &:nth-child(2)
+                top: 54% 
+                left: 7%
+
+            &:nth-child(3)
+                top: 59% 
+                left: 55%
+
+            &:nth-child(4)
+                top: 66% 
+                left: 95%
+
+@media (min-width: 1601px) and (max-width: 1780px)
+    .panto
+        background-size: cover
+
+    .panto-hotspots
+        .hotspot
+            &:nth-child(1)
+                top: 55% 
+                left: 21%
+
+            &:nth-child(2)
+                top: 61% 
+                left: 7%
+
+            &:nth-child(3)
+                top: 65% 
+                left: 55%
+
+            &:nth-child(4)
+                top: 72% 
+                left: 95%
+
+@media (min-width: 1501px) and (max-width: 1600px)
+    .panto
+        background-size: cover
+
+    .panto-hotspots
+        .hotspot
+            &:nth-child(1)
+                top: 58% 
+                left: 21%
+
+            &:nth-child(2)
+                top: 63% 
+                left: 7%
+
+            &:nth-child(3)
+                top: 65% 
+                left: 55%
+
+            &:nth-child(4)
+                top: 72% 
+                left: 95%
+
+@media (min-width: 1441px) and (max-width: 1500px)
+    .panto
+        background-size: cover
+
+    .panto-hotspots
+        .hotspot
+            &:nth-child(1)
+                top: 60% 
+                left: 21%
+
+            &:nth-child(2)
+                top: 65% 
+                left: 7%
+
+            &:nth-child(3)
+                top: 69% 
+                left: 55%
+
+            &:nth-child(4)
+                top: 74% 
+                left: 95%
+
+@media (min-width: 1201px) and (max-width: 1360px)
+    .panto-hotspots
+            .hotspot
+                &:nth-child(1)
+                    top: 69% 
+                    left: 18%
+
+                &:nth-child(2)
+                    top: 72% 
+                    left: 4%
+
+                &:nth-child(3)
+                    top: 75% 
+                    left: 55%
+
+                &:nth-child(4)
+                    top: 79% 
+                    left: 94%
+
+// ==========================================
+// 1200px
+// ==========================================
+@media (max-width: 1200px)
+    .panto
+        position: relative
+        height: 1084px
+        padding-top: 100px
+        background-image: url(../image/background.png)
+        background-repeat: no-repeat
+        background-position: bottom
+        background-size: cover
+        .panto-hotspots 
+            display: none
+    h1
+        font-size: 72px
+
+    .container
+        padding: 0 60px
+
+    .choose
+        .container
+            flex-direction: column
+            gap: 30px
+        h2
+            display: none
+        .choose-title-adapt
+            display: block
+
+    .provide-info
+        padding-right: 0
+        h2
+            font-size: 32px
+
+    .provide-desc 
+        .provide-img 
+            width: 40%
+
+
+    .materials-info
+        padding: 30px 0 0 0
+        h2
+            font-size: 32px
+
+    .materials 
+        .materials-desc 
+            .container 
+                .materials-info 
+                    padding-top: 0
+
+                    h2
+                        padding-right: 0
+                        font-size: 32px
+
+    .testimonials
+        .testimonial-card-info
+            width: 100%
+            margin: 0 18px 18px
+            padding: 20px 0 0
+            background-image: url(../image/review/back-review.svg)
+            background-repeat: no-repeat
+            background-position: bottom
+            background-size: cover
+            border-radius: 18px
+
+        .testimonial-slide
+            flex: 0 0 calc(50% - 15px)
+
+        .testimonials-btn
+            width: 44px
+            height: 44px
+            &.prev
+                left: 4%
+            &.next
+                right: 4%
+
+    .slider
+        padding: 0
+
+        .slider-btn
+            &.prev
+                left: -1%
+            &.next
+                right: -1%
+
+    .values-grid,
+    .team-grid,
+    .related-grid
+        grid-template-columns: repeat(2, 1fr)
+
+    .about-story .about-grid
+        flex-direction: column
+
+    .contact-grid
+        flex-direction: column
+
+    .shop-layout
+        flex-direction: column
+
+    .shop-filters
+        flex: 1
+
+    .products-grid
+        grid-template-columns: repeat(2, 1fr)
+
+    .product-detail-grid
+        flex-direction: column
+
+@media (max-width: 1024px)
+    .provide-desc, .materials
+        gap: 20px
+
+        .provide-img, .materials-img
+            img
+                width: 100%
+        
+        .provide-info
+            padding-top: 50px
+        
+        .materials-info
+            padding-top: 0
+
+    footer 
+        .container-footer-info   
+            gap: 50px
+   
+
+        
+
+// ==========================================
+// 992px
+// ==========================================
+@media (max-width: 992px)
+    .burger-menu
+        display: flex
+
+    .nav
+        position: fixed
+        top: 0
+        right: -100%
+        width: 70%
+        max-width: 400px
+        height: 100vh
+        background: #1E1E1E
+        flex-direction: column
+        justify-content: center
+        align-items: center
+        gap: 30px
+        padding: 0 30px 30px
+        transition: right 0.4s ease
+        z-index: 1000
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.2)
+
+        &.open
+            right: 0
+
+        a
+            color: #FFFFFF !important
+            font-size: 20px
+
+            svg path
+                fill: #FFFFFF !important
+
+        .dropdown
+            // Делаем дропдаун всегда открытым в бургер-меню
+            .dropdown-trigger
+                color: #FFFFFF !important
+                cursor: default  // Убираем курсор pointer
+                pointer-events: none  // Отключаем клики на триггер
+                justify-content: center
+
+                svg path
+                    fill: #FFFFFF !important
+
+            .dropdown-menu
+                position: static  // Не позиционируем абсолютно
+                background: transparent
+                box-shadow: none
+                opacity: 1 !important  // Всегда видимый
+                visibility: visible !important  // Всегда видимый
+                transform: none !important
+                padding: 0
+                transition: none
+                width: 100%
+
+                li a
+                    color: rgba(255, 255, 255, 0.7) !important
+                    padding: 6px 0
+                    font-size: 16px
+                    text-align: center  // Центрируем
+
+                    &:hover
+                        background: transparent
+                        color: #E58411 !important
+
+                    &::after
+                        display: none
+
+    // Корзина остается видимой всегда
+    .busket
+        display: flex !important
+
+    // Хедер при скролле
+    .header.scrolled
+        .burger-menu span
+            background: #1E1E1E
+
+        .burger-menu.active span
+            background: #1E1E1E
+
+        .header-actions .busket svg path
+            fill: #1E1E1E
+
+        .header-actions .busket:hover svg path
+            fill: #E58411
+
+    .slider
+        padding: 0 35px
+        max-width: 765px
+
+    .provide-desc 
+        .provide-img 
+            margin-right: 0
+    
+
+    .testimonials
+        .testimonial-slide
+            flex: 0 0 calc(50% - 15px)
+
+    
+
+// ==========================================
+// 768px
+// ==========================================
+@media (max-width: 768px)
+    h1 
+        font-size: 48px
+
+    .panto_desc p 
+        font-family: "Gilroy-Regular", sans-serif
+        font-size: 18px
+    
+    .container
+        padding: 0 30px
+
+    .choose-cards 
+        flex-wrap: wrap
+        justify-content: space-between
+        .choose-card 
+            p 
+                width: 100%
+
+    .slider
+        padding: 0 30px
+        max-width: 500px
+
+        .slider-btn
+            width: 32px
+            height: 32px
+
+            &.prev
+                left: 5px
+            &.next
+                right: 5px
+
+    .provide-desc
+        gap: 0px
+        flex-direction: column
+
+        .provide-img
+            padding: 0 30px 0 0
+
+        .provide-info
+            padding-right: 0
+            padding-top: 0
+            padding-left: 0
+            max-width: 100%
+
+    .materials
+        flex-direction: column-reverse
+        gap: 0
+        
+        .materials-info 
+            padding: 0 0 0 0
+            max-width: 100%
+
+        .materials-desc 
+            .container 
+                max-width: 1440px
+                margin: 0 auto
+                padding: 0 30px
+
+
+    .values-grid,
+    .team-grid,
+    .related-grid,
+    .products-grid
+        grid-template-columns: 1fr
+
+    .about-stats
+        flex-direction: column
+        gap: 20px
+
+    .page-hero
+        padding: 140px 0 60px
+        h1
+            font-size: 40px
+
+    .contact-form
+        padding: 30px 20px
+
+    .product-images .product-main-image img
+        height: 250px
+
+    .product-info-detail h1
+        font-size: 28px
+
+    .product-actions
+        flex-direction: column
+        .btn-add-to-cart
+            width: 100%
+        .btn-wishlist
+            width: 100%
+            height: 48px
+
+    .shop-header
+        flex-direction: column
+        gap: 12px
+        align-items: flex-start
+
+    .shop-filters
+        padding: 20px
+
+    .testimonials
+        .testimonial-slide
+            flex: 0 0 100%
+        .testimonials-container
+            margin: 0 35px
+        .testimonials-btn
+            width: 36px
+            height: 36px
+            &.prev
+                left: 5%
+            &.next
+                right: 5%
+        .testimonial-card
+            height: 420px
+
+    .container-footer-info
+        flex-wrap: wrap
+
+
+    footer
+        .container-footer
+            padding: 0 30px
+            
+            .container-footer-info-description 
+                width: 100%
+                margin: 0
+
+@media (max-width: 600px) 
+    .provide-desc 
+        .provide-img 
+            width: 100%
+
+    .provide-info 
+        h2
+            font-size: 28px
+            line-height: 28px     
+
+        .provide-info__exper 
+            font-size: 16px
+        p
+            font-size: 16px
+
+    .materials 
+        .materials-desc 
+            .materials-img 
+                width: 100%
+                margin-left: 0
+
+            .container 
+                .materials-info 
+                    h2 
+                        font-size: 28px
+                        line-height: 28px  
+
+
+
+// ==========================================
+// 576px
+// ==========================================
+@media (max-width: 576px)
+    .container
+        padding: 0 20px
+
+    h1
+        font-size: 40px
+
+    h2
+        font-size: 28px
+
+    .nav
+        width: 85%
+
+        a
+            font-size: 18px
+
+    .header-actions
+        gap: 15px
+
+    .burger-menu
+        width: 24px
+        height: 17px
+
+        span
+            height: 2px
+
+        &.active span:nth-child(1)
+            transform: translateY(7.5px) rotate(45deg)
+
+        &.active span:nth-child(3)
+            transform: translateY(-7.5px) rotate(-45deg)
+
+    .busket svg
+        width: 22px
+        height: 25px
+
+    .slider
+        padding: 0 30px
+        max-width: 400px
+
+        .slider-btn
+            width: 32px
+            height: 32px
+
+            &.prev
+                left: 5px
+            &.next
+                right: 5px
+
+    .testimonials
+        .testimonials-container
+            margin: 0 25px
+        .testimonials-btn
+            width: 32px
+            height: 32px
+        .testimonial-card
+            height: 380px
+            .testimonial-text
+                padding: 0 20px
+                font-size: 13px
+            .testimonial-card-info
+                margin: 0 12px 12px
+                &__img img
+                    width: 50px
+                    height: 50px
+
+    .materials 
+        .materials-desc 
+            .container 
+                padding: 0px 20px
+    
+
+// ==========================================
+// 400px
+// ==========================================
+@media (max-width: 425px)
+    .container
+        padding: 0 15px
+
+    .panto
+        height: 800px
+        h1
+            font-size: 32px
+            padding: 20px 0 0 
+        .panto_desc p
+            font-size: 16px
+
+    .header
+        padding: 20px 0
+        .container
+            flex-wrap: wrap
+            gap: 10px
+        .logo a
+            font-size: 22px
+        .nav
+            gap: 20px
+            a
+                font-size: 14px
+
+    .choose, .products, .provide, .materials, .testimonials
+        padding: 40px 0
+
+    .provide-info 
+        h2
+            font-size: 28px
+            line-height: 28px     
+
+        .provide-info__exper 
+            font-size: 16px
+        p
+            font-size: 16px
+
+
+    .choose-card 
+        p 
+            width: 100%
+
+    .provide-desc 
+        .provide-img 
+            padding: 0 15px 0 0
+
+        .provide-info 
+            padding-right: 0
+            padding-left: 0
+
+    .materials 
+        .materials-info 
+            padding: 0 
+            h2
+                font-size: 28px   
+                line-height: 28px            
+
+        .materials-desc
+            .container 
+                padding: 0 15px
+
+            .materials-info 
+                h2 
+                    font-size: 28px
+                    line-height: 28px
+
+    
+    
+
+
+
+    .slider  
+        max-width: 375px
+        padding: 0 15px
+        .slide 
+            padding: 0
+    
+    .tabs
+        margin-bottom: 30px
+
+    .view_all a 
+        padding: 8px 30px
+        font-size: 16px
+
+    .testimonials
+        h2 
+            margin-bottom: 20px
+        .testimonials-info__material
+            font-size: 16px
+            margin: 0
+        .testimonials-info-link
+            margin-top: 30px
+            margin-bottom: 0
+            a
+                padding: 8px 30px
+                font-size: 16px
+                width: 221px
+
+        .testimonials-slider 
+            padding: 0
+
+            .testimonials-container 
+                margin: 0
+
+        .testimonial-card
+            height: 340px
+            .testimonial-text
+                font-size: 12px
+                padding: 0 15px
+            .testimonial-card-info
+                background-position: top
+                &__img img
+                    width: 40px
+                    height: 40px
+                &-name h4
+                    font-size: 16px
+
+        .testimonials-btn.next 
+            right: 0
+
+        .testimonials-btn.prev 
+            left: 0
+
+
+        .review-modal 
+            background: #FFFFFF
+            padding: 20px
+    
+
+    footer 
+        .container-footer 
+            padding: 0 15px
+
+            &-info 
+                padding: 40px 0
+                gap: 30px
+
+            &-link 
+                justify-content: space-between
+                flex-direction: column
+                gap: 20px
+                padding-bottom: 40px
+
+@media (max-width: 375px) 
+    .slider 
+        max-width: 320px
+        padding: 0 15px
+
+@media (max-width: 320px) 
+    .slider 
+        max-width: 310px
+        padding: 0 15px
+
+
+// ==========================================
+// СТРАНИЦА ОТЗЫВОВ (reviews.html)
+// ==========================================
+
+.reviews-hero
+    background: linear-gradient(135deg, #0D1B39 0%, #1a2d5a 100%)
+    padding: 180px 0 80px
+    text-align: center
+
+    h1
+        font-family: $Gilroy-Bold
+        font-size: 64px
+        color: #FFFFFF
+        margin: 0 0 16px
+
+    p
+        font-family: $Gilroy-Regular
+        font-size: 20px
+        color: rgba(255, 255, 255, 0.8)
+        margin: 0
+
+.reviews-page
+    padding: 80px 0
+
+    .reviews-grid
+        display: grid
+        grid-template-columns: repeat(3, 1fr)
+        gap: 30px
+
+    .review-item
+        .testimonial-card
+            height: auto
+            min-height: 350px
+            padding: 30px 20px 25px
+            border-radius: 20px
+            background: rgba(255, 255, 255, 0.75)
+            backdrop-filter: blur(12px)
+            border: 1px solid rgba(255, 255, 255, 0.3)
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06)
+            display: flex
+            flex-direction: column
+            align-items: center
+            text-align: center
+
+            .card-content
+                width: 100%
+
+            .testimonial-text.full-text
+                -webkit-line-clamp: unset
+                max-height: none
+                overflow: visible
+                display: block
+
+            .testimonial-card-info__img img
+                width: 60px
+                height: 60px
+                border-radius: 50%
+                object-fit: cover
+                border: 3px solid rgba(255, 255, 255, 0.9)
+
+            .testimonial-card-info-name
+                margin-bottom: 16px
+                h4
+                    font-family: $Gilroy-Bold
+                    font-size: 18px
+                    color: #1E1E1E
+                    margin: 0
+                p
+                    font-family: $Gilroy-Regular
+                    font-size: 13px
+                    color: #1E1E1E
+                    opacity: 0.7
+                    margin: 0
+
+            .testimonial-text
+                font-family: $Gilroy-Regular
+                font-size: 14px
+                line-height: 1.6
+                color: #1E1E1E
+                opacity: 0.8
+                margin: 0 0 18px
+                max-width: 280px
+                margin-left: auto
+                margin-right: auto
+
+            .review-stars
+                display: flex
+                justify-content: center
+                gap: 6px
+
+                svg
+                    width: 16px
+                    height: 15px
+
+// Адаптив для страницы отзывов
+@media (max-width: 1200px)
+    .reviews-page .reviews-grid
+        grid-template-columns: repeat(2, 1fr)
+
+@media (max-width: 768px)
+    .reviews-page .reviews-grid
+        grid-template-columns: 1fr
+
+    .reviews-hero
+        padding: 140px 0 60px
+        h1
+            font-size: 40px
+
