@@ -4,16 +4,23 @@ const API_BASE = '/api';
 export const api = {
   // Продукты
   getProducts: (params = {}) => {
-    const query = new URLSearchParams(params).toString();
-    return fetch(`${API_BASE}/products?${query}`).then(r => r.json());
+    // Преобразуем объект параметров в query строку (например ?search=table&category=kitchen)
+    const queryString = new URLSearchParams(params).toString();
+    const url = `${API_BASE}/products${queryString ? '?' + queryString : ''}`;
+
+    return fetch(url).then(r => r.json());
   },
   getProduct: (id) => fetch(`${API_BASE}/products/${id}`).then(r => r.json()),
-  getCategories: () => fetch(`${API_BASE}/products/categories`).then(r => r.json()),
+  getCategories: () => fetch(`${API_BASE}/categories`).then(r => r.json()),
 
   // Отзывы
   getReviews: (productId) => {
-    const query = productId ? `?productId=${productId}` : '';
-    return fetch(`${API_BASE}/reviews${query}`).then(r => r.json());
+    const params = new URLSearchParams();
+    if (productId) {
+      params.append('productId', productId);
+    }
+    const query = params.toString();
+    return fetch(`${API_BASE}/reviews${query ? '?' + query : ''}`).then(r => r.json());
   },
   createReview: (data) => fetch(`${API_BASE}/reviews`, {
     method: 'POST',
