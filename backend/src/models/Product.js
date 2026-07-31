@@ -8,8 +8,15 @@ class Product {
     const conditions = [];
 
     if (filters.category) {
-      conditions.push('category = ?');
-      params.push(filters.category);
+      const categories = filters.category.split(',').map(c => c.trim());
+      if (categories.length === 1) {
+        conditions.push('category = ?');
+        params.push(categories[0]);
+      } else {
+        const placeholders = categories.map(() => '?').join(',');
+        conditions.push(`category IN (${placeholders})`);
+        params.push(...categories);
+      }
     }
     if (filters.minPrice) {
       conditions.push('price >= ?');

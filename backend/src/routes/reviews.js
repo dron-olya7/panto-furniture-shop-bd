@@ -1,8 +1,19 @@
 const express = require('express');
 const router = express.Router();
-const reviewsController = require('../controllers/reviews');
+const reviewController = require('../controllers/reviewController');
+const rateLimit = require('express-rate-limit');
 
-router.get('/', reviewsController.getAll);
-router.post('/', reviewsController.create);
+// Лимитер только для POST
+const createLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 5,
+  message: { error: 'Слишком частые попытки создания, подождите минуту' }
+});
+
+// GET /api/reviews
+router.get('/', reviewController.getReviews);
+
+// POST /api/reviews (с лимитером)
+router.post('/', createLimiter, reviewController.createReview);
 
 module.exports = router;

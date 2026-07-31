@@ -1,9 +1,16 @@
 const express = require('express');
 const router = express.Router();
-const ordersController = require('../controllers/orders');
+const orderController = require('../controllers/orderController');
+const rateLimit = require('express-rate-limit');
 
-router.post('/', ordersController.create);
-router.get('/', ordersController.getAll);
-router.patch('/:id/status', ordersController.updateStatus);
+// Лимитер только для POST
+const createLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 5,
+  message: { error: 'Слишком частые попытки создания, подождите минуту' }
+});
+
+// POST /api/orders
+router.post('/', createLimiter, orderController.createOrder);
 
 module.exports = router;
