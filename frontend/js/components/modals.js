@@ -56,5 +56,16 @@ export function initReviewModal() {
         });
     }
 
-    return { getRating: () => currentRating, resetRating: () => { currentRating = 0; window.setStar(0); } };
+     return {
+        getRating: () => currentRating,
+        resetRating: () => {
+            currentRating = 0;
+            // Тут код сброса визуальных звезд
+            document.querySelectorAll('.stars span').forEach(s => s.classList.remove('active'));
+        },
+        setRating: (val) => {
+            currentRating = val;
+            // Тут код подсветки звезд
+        }
+    };
 }
