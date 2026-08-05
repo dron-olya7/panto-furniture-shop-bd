@@ -1,0 +1,46 @@
+<!-- ==========================================
+   ПОПАП КОРЗИНЫ
+   ========================================== -->
+<div class="cart-overlay" id="cartOverlay">
+    <div class="cart-modal">
+        <div class="cart-modal-header">
+            <h3>🛒 Your Cart</h3>
+            <button class="cart-close" onclick="closeCart()">✕</button>
+        </div>
+        <div class="cart-modal-body" id="cartItems">
+            <div class="cart-empty">
+                <p>Your cart is empty</p>
+                <a href="shop.html" class="btn-primary">Start Shopping</a>
+            </div>
+        </div>
+        <div class="cart-modal-footer" id="cartFooter">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="cart-total-price" id="cartTotalPrice">$0.00</span>
+            </div>
+            <button class="btn-checkout" onclick="goToCheckout()">
+                Proceed to Checkout →
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ==========================================
+   ПОПАП ПОДТВЕРЖДЕНИЯ УДАЛЕНИЯ
+   ========================================== -->
+<div class="confirm-overlay" id="confirmOverlay">
+    <div class="confirm-modal">
+        <div class="confirm-modal-header">
+            <h3>Remove Item</h3>
+            <button class="confirm-close" onclick="closeConfirmPopup()">✕</button>
+        </div>
+        <div class="confirm-modal-body">
+            <p>Are you sure you want to remove this item from your cart?</p>
+            <p class="confirm-item-name" id="confirmItemName"></p>
+        </div>
+        <div class="confirm-modal-footer">
+            <button class="confirm-btn confirm-cancel" onclick="closeConfirmPopup()">Cancel</button>
+            <button class="confirm-btn confirm-remove" id="confirmRemoveBtn">Remove</button>
+        </div>
+    </div>
+</div>

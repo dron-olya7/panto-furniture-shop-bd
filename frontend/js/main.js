@@ -1,13 +1,15 @@
 // ==========================================
 // ИМПОРТЫ МОДУЛЕЙ
 // ==========================================
-import { loadPartials } from './loaders/loader.js';       // Загрузка header/footer
+import { loadPartials } from './loaders/loader.js';
 import { initProductSliders, initTestimonialsSlider } from './components/slider.js';
 import { initReviewModal } from './components/modals.js';
 import { handleFormSubmit } from './forms/form-handler.js';
-import { api } from './api.js';
-import { loadProductsForPage } from './loaders/products-loader.js'; // Исправлено имя (было product-loader)
+import { api } from './utils/api.js';
+import { loadProductsForPage } from './loaders/products-loader.js';
 import { loadReviewsForPage } from './loaders/reviews-loader.js';
+import { initSearchWithSuggestions } from './search.js';
+import { openCart, addToCart, updateCartBadge } from './cart.js';
 
 // ==========================================
 // ТОЧКА ВХОДА
@@ -16,15 +18,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     console.log('🚀 App Starting...');
 
     try {
-        // 0. ЗАГРУЗКА ЧАСТЕЙ СТРАНИЦЫ (Header/Footer)
-        // Ждем завершения, чтобы контент не прыгал
+        // 0. ЗАГРУЗКА ВСЕХ ЧАСТЕЙ СТРАНИЦЫ
         await loadPartials();
-        console.log('✅ Header & Footer loaded');
+        console.log('✅ All partials loaded');
 
         // 1. ИНИЦИАЛИЗАЦИЯ UI КОМПОНЕНТОВ
         initProductSliders();
         initTestimonialsSlider();
-        
+
         const reviewModal = initReviewModal();
         console.log('✅ UI Components initialized');
 
@@ -34,12 +35,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             tabBtns.forEach(btn => {
                 btn.addEventListener('click', () => {
                     const tabId = btn.dataset.tab;
-                    
-                    // Сброс активных классов
+
                     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
                     document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
-                    
-                    // Активация выбранного
+
                     btn.classList.add('active');
                     const targetPane = document.getElementById(tabId);
                     if (targetPane) targetPane.classList.add('active');
@@ -59,45 +58,22 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
         }
 
-        // 4. READ MORE (Раскрытие текста)
-        const readMoreBtns = document.querySelectorAll('.read-more-btn');
-        readMoreBtns.forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.preventDefault();
-                const parent = btn.closest('.choose-card, .provide-info, .materials-info');
-                const target = parent?.querySelector('.card-text-full');
-                if (!target) return;
+        // 4. READ MORE
+        initReadMore();
 
-                const isOpen = target.classList.contains('open');
-                
-                // Закрываем остальные
-                document.querySelectorAll('.card-text-full.open').forEach(el => {
-                    el.classList.remove('open');
-                    const otherBtn = el.closest('.choose-card')?.querySelector('.read-more-btn') || 
-                                     el.closest('.provide-info')?.querySelector('.read-more-btn') ||
-                                     el.closest('.materials-info')?.querySelector('.read-more-btn');
-                    if (otherBtn) {
-                        otherBtn.classList.remove('active');
-                        otherBtn.innerHTML = getMoreInfoHTML();
-                    }
-                });
+        // 5. ЭФФЕКТ ШАПКИ ПРИ СКРОЛЛЕ
+        initHeaderScroll();
 
-                // Переключаем текущий
-                target.classList.toggle('open');
-                btn.classList.toggle('active');
-                btn.innerHTML = isOpen ? getMoreInfoHTML() : getLessInfoHTML();
-            });
-        });
+        // 6. ПОИСК НА ГЛАВНОЙ 
+        initSearchWithSuggestions();
 
-        // 5. ОБРАБОТКА ФОРМ
-        
-        // Форма отзыва
+        // 7. ОБРАБОТКА ФОРМ
         const reviewForm = document.getElementById('reviewForm');
         if (reviewForm && reviewModal) {
             handleFormSubmit('reviewForm', async (data) => {
                 const rating = reviewModal.getRating();
                 if (!rating) throw new Error('Выберите оценку (звезды)');
-                
+
                 await api.createReview({
                     user_name: data.user_name,
                     user_role: data.user_role,
@@ -105,23 +81,20 @@ document.addEventListener('DOMContentLoaded', async () => {
                     rating: rating,
                     product_id: data.product_id || null
                 });
-                
+
                 alert('Спасибо за отзыв! 🎉');
                 window.closeReviewForm();
                 reviewModal.resetRating();
-                // Перезагружаем отзывы, если нужно
                 if (document.querySelector('.testimonials-track')) loadReviewsForPage();
             });
         }
 
-        // Форма заказа
         const orderForm = document.getElementById('orderForm');
         if (orderForm) {
             handleFormSubmit('orderForm', async (data) => {
                 const cartItems = JSON.parse(localStorage.getItem('cart') || '[]');
                 if (cartItems.length === 0) throw new Error('Корзина пуста');
 
-                // Здесь можно добавить расчет total, если он не передается из формы
                 const total = data.total || cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
 
                 await api.createOrder({
@@ -135,17 +108,28 @@ document.addEventListener('DOMContentLoaded', async () => {
                 alert('Заказ оформлен! Менеджер свяжется с вами.');
                 localStorage.removeItem('cart');
                 orderForm.reset();
+                updateCartBadge();
             });
         }
 
-        // 6. ЗАГРУЗКА ДАННЫХ (Товары и Отзывы)
+        // 8. ЗАГРУЗКА ДАННЫХ
         if (document.querySelector('.tab-pane')) {
             await loadProductsForPage();
         }
-        
+
         if (document.querySelector('.testimonials-track')) {
             await loadReviewsForPage();
         }
+
+        // 9. ОТКРЫТИЕ КОРЗИНЫ ПО КЛИКУ
+        document.querySelector('.busket')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            openCart();
+        });
+
+        // Делаем функции глобальными для HTML onclick
+        window.openCart = openCart;
+        window.addToCart = addToCart;
 
         console.log('✅ App Initialized Successfully');
 
@@ -153,6 +137,85 @@ document.addEventListener('DOMContentLoaded', async () => {
         console.error('❌ Critical Error during initialization:', error);
     }
 });
+
+// ==========================================
+// ФУНКЦИЯ ДЛЯ READ MORE
+// ==========================================
+function initReadMore() {
+    const readMoreBtns = document.querySelectorAll('.read-more-btn');
+    console.log(`🔍 Found ${readMoreBtns.length} read-more buttons`);
+
+    readMoreBtns.forEach(btn => {
+        btn.removeEventListener('click', handleReadMore);
+        btn.addEventListener('click', handleReadMore);
+    });
+}
+
+function handleReadMore(e) {
+    e.preventDefault();
+    const btn = e.currentTarget;
+    const parent = btn.closest('.choose-card, .provide-info, .materials-info');
+    const target = parent?.querySelector('.card-text-full');
+
+    if (!target) {
+        console.warn('⚠️ Target not found for button:', btn);
+        return;
+    }
+
+    const isOpen = target.classList.contains('open');
+
+    document.querySelectorAll('.card-text-full.open').forEach(el => {
+        if (el !== target) {
+            el.classList.remove('open');
+            const otherBtn = el.closest('.choose-card, .provide-info, .materials-info')
+                ?.querySelector('.read-more-btn');
+            if (otherBtn) {
+                otherBtn.classList.remove('active');
+                otherBtn.innerHTML = getMoreInfoHTML();
+            }
+        }
+    });
+
+    target.classList.toggle('open');
+    btn.classList.toggle('active');
+
+    if (isOpen) {
+        btn.innerHTML = getMoreInfoHTML();
+    } else {
+        btn.innerHTML = getLessInfoHTML();
+    }
+}
+
+// ==========================================
+// ЭФФЕКТ ШАПКИ ПРИ СКРОЛЛЕ
+// ==========================================
+function initHeaderScroll() {
+    const header = document.querySelector('.header');
+    if (!header) {
+        console.warn('⚠️ Header not found for scroll effect');
+        return;
+    }
+
+    let lastScrollY = window.scrollY;
+
+    window.addEventListener('scroll', () => {
+        const currentScrollY = window.scrollY;
+
+        if (currentScrollY > 50) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+
+        if (currentScrollY > lastScrollY && currentScrollY > 100) {
+            header.classList.add('hidden');
+        } else {
+            header.classList.remove('hidden');
+        }
+
+        lastScrollY = currentScrollY;
+    });
+}
 
 // ==========================================
 // ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ДЛЯ SVG

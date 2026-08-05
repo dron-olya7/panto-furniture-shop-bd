@@ -43,24 +43,24 @@ p
 
     &.scrolled
         .logo a
-            color: #1E1E1E
+            color: #E58411
             text-decoration: none
             transition: .5s
 
             &:hover
-                color: #E58411
+                color: #b4690c
 
         .nav a
-            color: #1E1E1E
+            color: #E58411
 
             svg path
-                fill: #1E1E1E
+                fill: #E58411
 
             &::after
                 background: #E58411
 
             &:hover
-                color: #E58411
+                color: #b4690c
 
         .dropdown-trigger
             color: #1E1E1E
@@ -69,7 +69,7 @@ p
                 fill: #1E1E1E
 
         .dropdown:hover .dropdown-trigger svg path
-            fill: #E58411
+            fill: #b4690c
 
         .dropdown-menu li a
             border-bottom: none
@@ -80,11 +80,11 @@ p
 
         .busket
             svg path
-                fill: #1E1E1E
+                fill: #E58411
                 transition: fill 0.3s ease
 
             &:hover svg path
-                fill: #E58411
+                fill: #b4690c
 
         .burger-menu span
             background: #1E1E1E  // Меняем цвет на темный когда хедер скроллится
@@ -294,6 +294,246 @@ p
         opacity: 1
         visibility: visible
 
+/* ==========================================
+   ПОПАП КОРЗИНЫ
+   ========================================== */
+
+.cart-overlay
+    position: fixed
+    top: 0
+    left: 0
+    width: 100%
+    height: 100%
+    background: rgba(0, 0, 0, 0.5)
+    z-index: 9999
+    display: none
+    justify-content: center
+    align-items: center
+    animation: fadeIn 0.3s ease
+
+    &.active
+        display: flex
+
+.cart-modal
+    background: white
+    border-radius: 24px
+    max-width: 550px
+    width: 90%
+    max-height: 80vh
+    display: flex
+    flex-direction: column
+    animation: slideUp 0.3s ease
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3)
+
+    .cart-modal-header
+        display: flex
+        justify-content: space-between
+        align-items: center
+        padding: 20px 24px
+        border-bottom: 1px solid #f0ebe6
+
+        h3
+            font-family: $Gilroy-Regular
+            font-size: 20px
+            font-weight: 600
+            color: #1E2833
+            margin: 0
+
+        .cart-close
+            background: none
+            border: none
+            font-size: 24px
+            color: #999
+            cursor: pointer
+            transition: color 0.3s ease
+            padding: 4px 8px
+
+            &:hover
+                color: #1E2833
+
+    .cart-modal-body
+        flex: 1
+        overflow-y: auto
+        padding: 16px 24px
+        max-height: 400px
+
+        &::-webkit-scrollbar
+            width: 4px
+
+        &::-webkit-scrollbar-thumb
+            background: #E58411
+            border-radius: 10px
+
+    .cart-item
+        display: flex
+        align-items: center
+        gap: 16px
+        padding: 12px 0
+        border-bottom: 1px solid #f5f0eb
+
+        &:last-child
+            border-bottom: none
+
+        .cart-item-image
+            width: 60px
+            height: 60px
+            border-radius: 12px
+            overflow: hidden
+            flex-shrink: 0
+
+            img
+                width: 100%
+                height: 100%
+                object-fit: cover
+
+        .cart-item-info
+            flex: 1
+
+            .cart-item-name
+                font-family: $Gilroy-Regular
+                font-size: 14px
+                font-weight: 500
+                color: #1E2833
+                margin: 0
+
+            .cart-item-price
+                font-family: $Gilroy-Bold
+                font-size: 14px
+                color: #E58411
+                font-weight: 600
+
+        .cart-item-quantity
+            display: flex
+            align-items: center
+            gap: 10px
+
+            button
+                width: 28px
+                height: 28px
+                border-radius: 50%
+                border: 1px solid #e0e0e0
+                background: white
+                cursor: pointer
+                font-size: 14px
+                display: flex
+                align-items: center
+                justify-content: center
+                transition: all 0.2s ease
+
+                &:hover
+                    background: #E58411
+                    color: white
+                    border-color: #E58411
+
+            span
+                font-size: 14px
+                font-weight: 500
+                min-width: 20px
+                text-align: center
+
+        .cart-item-remove
+            background: none
+            border: none
+            color: #ccc
+            cursor: pointer
+            font-size: 18px
+            transition: color 0.3s ease
+
+            &:hover
+                color: #e74c3c
+
+    .cart-empty
+        text-align: center
+        padding: 40px 0
+
+        p
+            color: #999
+            font-size: 16px
+            margin-bottom: 20px
+
+        .btn-primary
+            display: inline-block
+            background: #E58411
+            color: white
+            padding: 12px 30px
+            border-radius: 50px
+            text-decoration: none
+            transition: background 0.3s ease
+
+            &:hover
+                background: #c96f0e
+
+    .cart-modal-footer
+        padding: 16px 24px 20px
+        border-top: 1px solid #f0ebe6
+
+        .cart-total
+            display: flex
+            justify-content: space-between
+            align-items: center
+            margin-bottom: 16px
+
+            span
+                font-family: $Gilroy-Regular
+                font-size: 18px
+
+            .cart-total-price
+                font-family: $Gilroy-Bold
+                font-size: 22px
+                font-weight: 700
+                color: #E58411
+
+        .btn-checkout
+            width: 100%
+            padding: 14px
+            background: #1E2833
+            color: white
+            border: none
+            border-radius: 12px
+            font-size: 16px
+            font-weight: 600
+            cursor: pointer
+            transition: background 0.3s ease
+
+            &:hover
+                background: #E58411
+
+/* Анимации */
+@keyframes fadeIn
+    from
+        opacity: 0
+    to
+        opacity: 1
+
+@keyframes slideUp
+    from
+        opacity: 0
+        transform: translateY(30px) scale(0.95)
+    to
+        opacity: 1
+        transform: translateY(0) scale(1)
+
+/* Счетчик на иконке корзины */
+.header-actions
+    position: relative
+
+    .cart-badge
+        position: absolute
+        top: -8px
+        right: -8px
+        background: #0d1b39
+        color: white
+        border-radius: 50%
+        width: 20px
+        height: 20px
+        font-size: 11px
+        font-weight: 600
+        display: flex
+        align-items: center
+        justify-content: center
+        box-shadow: 0 2px 8px rgba(229, 132, 17, 0.3)
+        display: none
+
 // ==========================================
 // HERO (PANTO)
 // ==========================================
@@ -331,6 +571,165 @@ h1
         text-align: center
         color: #FFFFFF
         opacity: 0.8
+
+/* ==========================================
+   ПОИСК НА ГЛАВНОЙ
+   ========================================== */
+
+.input-wrapper
+    position: relative
+    max-width: 600px
+    margin: 0 auto
+
+    .input-with-svg
+        color: #1E1E1E
+        width: 100%
+        padding: 16px 60px 16px 24px
+        border: 2px solid #e0e0e0
+        border-radius: 50px
+        font-size: 16px
+        background: white
+        transition: border-color 0.3s ease, box-shadow 0.3s ease
+
+        &::placeholder
+            color: #b0b0b0
+            font-weight: 300
+
+        &:focus
+            outline: none
+            border-color: #E58411
+            box-shadow: 0 0 0 4px rgba(229, 132, 17, 0.1)
+
+    .input-icon
+        position: absolute
+        right: 8px
+        top: 50%
+        transform: translateY(-50%)
+        cursor: pointer
+        transition: transform 0.2s ease
+
+        &:hover
+            transform: translateY(-50%) scale(1.05)
+
+        svg
+            display: block
+
+/* Подсказки поиска */
+.search-suggestions
+    position: absolute
+    top: calc(100% + 12px)
+    left: 0
+    right: 0
+    background: white
+    border-radius: 16px
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15)
+    max-height: 400px
+    overflow-y: auto
+    z-index: 1000
+    padding: 8px 0
+    animation: fadeInDown 0.25s ease
+
+    &::-webkit-scrollbar
+        width: 6px
+
+    &::-webkit-scrollbar-track
+        background: #f5f5f5
+        border-radius: 10px
+
+    &::-webkit-scrollbar-thumb
+        background: #E58411
+        border-radius: 10px
+
+    .suggestion-item
+        display: flex
+        align-items: center
+        gap: 12px
+        padding: 10px 16px
+        text-decoration: none
+        color: #1E2833
+        transition: background 0.2s ease
+        cursor: pointer
+
+        &:hover
+            background: #f5f0eb
+
+        img
+            width: 40px
+            height: 40px
+            object-fit: cover
+            border-radius: 8px
+            flex-shrink: 0
+
+        .suggestion-info
+            flex: 1
+            display: flex
+            justify-content: space-between
+            align-items: center
+            gap: 12px
+
+            .suggestion-name
+                font-size: 14px
+                font-weight: 500
+                color: #1E2833
+
+            .suggestion-price
+                font-size: 14px
+                color: #E58411
+                font-weight: 600
+                white-space: nowrap
+
+        &.no-results
+            color: #999
+            cursor: default
+            justify-content: center
+            padding: 20px 16px
+            font-size: 14px
+
+            &:hover
+                background: transparent
+
+    .suggestion-divider
+        height: 1px
+        background: #f0ebe6
+        margin: 4px 16px
+
+    .view-all-results
+        display: flex
+        justify-content: center
+        padding: 12px 16px
+        color: #E58411
+        font-weight: 500
+        text-decoration: none
+        border-top: 1px solid #f0ebe6
+        transition: background 0.2s ease
+
+        &:hover
+            background: #f5f0eb
+
+/* Анимация появления подсказок */
+@keyframes fadeInDown
+    from
+        opacity: 0
+        transform: translateY(-8px)
+    to
+        opacity: 1
+        transform: translateY(0)
+
+/* ==========================================
+   ПОИСК НА СТРАНИЦЕ SHOP
+   ========================================== */
+
+.shop-search
+    margin-bottom: 30px
+
+.search-suggestions
+    .suggestion-item
+        .suggestion-info
+            .suggestion-name
+                font-family: $Gilroy-Regular
+
+            .suggestion-price
+                font-family: $Gilroy-Bold
 
 // ==========================================
 // HOTSPOTS & TOOLTIPS
@@ -412,7 +811,6 @@ h1
             bottom: calc(100% + 10px)
             left: 53%
             transform: translateX(-50%) translateY(10px)
-            
             background-image: url("data:image/svg+xml,%3Csvg width='112' height='56' viewBox='0 0 112 56' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3CforeignObject x='-8' y='-8' width='128' height='71.9556'%3E%3Cdiv xmlns='http://www.w3.org/1999/xhtml' style='backdrop-filter:blur(4px);clip-path:url(%23bgblur_0_48_42_clip_path);height:100%25;width:100%25'%3E%3C/div%3E%3C/foreignObject%3E%3Cg data-figma-bg-blur-radius='8'%3E%3Cmask id='path-1-inside-1_48_42' fill='white'%3E%3Cpath d='M88 0C101.255 0 112 10.7452 112 24C112 37.2548 101.255 48 88 48H71.0824C68.0662 48 65.2443 49.4885 63.5412 51.9778C59.9125 57.2815 52.0875 57.2815 48.4588 51.9778C46.7557 49.4885 43.9338 48 40.9176 48H24C10.7452 48 0 37.2548 0 24C0 10.7452 10.7452 0 24 0H88Z'/%3E%3C/mask%3E%3Cpath d='M88 0C101.255 0 112 10.7452 112 24C112 37.2548 101.255 48 88 48H71.0824C68.0662 48 65.2443 49.4885 63.5412 51.9778C59.9125 57.2815 52.0875 57.2815 48.4588 51.9778C46.7557 49.4885 43.9338 48 40.9176 48H24C10.7452 48 0 37.2548 0 24C0 10.7452 10.7452 0 24 0H88Z' fill='white' fill-opacity='0.2'/%3E%3Cpath d='M24 48V48.8615V48.8615V48ZM48.4588 51.9778L47.7478 52.4643L48.4588 51.9778ZM63.5412 51.9778L64.2522 52.4643L63.5412 51.9778ZM88 0V0.861538C100.779 0.861538 111.138 11.221 111.138 24H112H112.862C112.862 10.2694 101.731 -0.861538 88 -0.861538V0ZM112 24H111.138C111.138 36.779 100.779 47.1385 88 47.1385V48V48.8615C101.731 48.8615 112.862 37.7306 112.862 24H112ZM88 48V47.1385H71.0824V48V48.8615H88V48ZM40.9176 48V47.1385H24V48V48.8615H40.9176V48ZM24 48V47.1385C11.221 47.1385 0.861538 36.779 0.861538 24H0H-0.861538C-0.861538 37.7306 10.2694 48.8615 24 48.8615V48ZM0 24H0.861538C0.861538 11.221 11.221 0.861538 24 0.861538V0V-0.861538C10.2694 -0.861538 -0.861538 10.2694 -0.861538 24H0ZM24 0V0.861538H88V0V-0.861538H24V0ZM48.4588 51.9778L49.1699 51.4913C47.3061 48.7673 44.2182 47.1385 40.9176 47.1385V48V48.8615C43.6494 48.8615 46.2052 50.2097 47.7478 52.4643L48.4588 51.9778ZM63.5412 51.9778L62.8301 51.4913C59.5436 56.2949 52.4564 56.2949 49.1699 51.4913L48.4588 51.9778L47.7478 52.4643C51.7186 58.268 60.2814 58.268 64.2522 52.4643L63.5412 51.9778ZM71.0824 48V47.1385C67.7818 47.1385 64.6939 48.7673 62.8301 51.4913L63.5412 51.9778L64.2522 52.4643C65.7948 50.2097 68.3506 48.8615 71.0824 48.8615V48Z' fill='white' fill-opacity='0.6' mask='url(%23path-1-inside-1_48_42)'/%3E%3C/g%3E%3Cdefs%3E%3CclipPath id='bgblur_0_48_42_clip_path' transform='translate(8 8)'%3E%3Cpath d='M88 0C101.255 0 112 10.7452 112 24C112 37.2548 101.255 48 88 48H71.0824C68.0662 48 65.2443 49.4885 63.5412 51.9778C59.9125 57.2815 52.0875 57.2815 48.4588 51.9778C46.7557 49.4885 43.9338 48 40.9176 48H24C10.7452 48 0 37.2548 0 24C0 10.7452 10.7452 0 24 0H88Z'/%3E%3C/clipPath%3E%3C/defs%3E%3C/svg%3E")
             background-size: 100% 100%
             background-repeat: no-repeat
@@ -1116,12 +1514,13 @@ h2
         min-width: 0
 
     .testimonial-card
+        background-repeat: no-repeat
+        background-size: cover
         height: 476px
         display: flex
         align-items: flex-end
         border-radius: 18px
         box-shadow: 0px 12px 15px #D7CBC0
-        background-size: cover
         background-position: center
 
         &-info
@@ -2491,6 +2890,115 @@ footer
         grid-template-columns: repeat(4, 1fr)
         gap: 30px
 
+/* ==========================================
+   СТРАНИЦЫ (Email Marketing, Campaigns, Branding)
+   ========================================== */
+.page-hero
+    padding: 120px 0 60px
+    text-align: center
+
+    h1
+        font-size: 48px
+        font-weight: 700
+        // color: #1E2833
+        margin-bottom: 10px
+
+    p
+        font-size: 20px
+
+.page-content
+    padding: 60px 0 100px
+
+.content-wrapper
+    max-width: 1000px
+    margin: 0 auto
+
+    h2
+        font-size: 32px
+        color: #1E2833
+        margin-bottom: 20px
+
+    > p
+        font-family: $Gilroy-Regular
+        font-size: 18px
+        color: #666
+        line-height: 1.8
+        margin-bottom: 40px
+
+/* Сетка услуг */
+.services-grid
+    display: grid
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))
+    gap: 30px
+    margin-top: 20px
+
+.service-card
+    background: white
+    padding: 30px
+    border-radius: 16px
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06)
+    transition: transform 0.3s ease, box-shadow 0.3s ease
+
+    &:hover
+        transform: translateY(-5px)
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12)
+
+    h3
+        font-family: $Gilroy-Bold
+        font-size: 22px
+        color: #1E2833
+        margin-bottom: 12px
+
+    p
+        font-family: $Gilroy-Regular
+        color: #666
+        line-height: 1.6
+
+/* Легальные страницы (Terms, Privacy) */
+.legal-content
+    max-width: 800px
+
+    h2
+        font-size: 24px
+        margin-top: 40px
+        margin-bottom: 15px
+        color: #1E2833
+
+    p
+        font-size: 16px
+        line-height: 1.8
+        color: #444
+        margin-bottom: 15px
+
+    a
+        color: #E58411
+        text-decoration: none
+        position: relative
+        display: inline-block
+    
+        &:hover 
+            color: #b4690c
+        
+        &::after 
+            content: ""
+            position: absolute
+            bottom: 0
+            left: 50%
+            width: 100%
+            height: 1px
+            background: #E58411
+            transform: translateX(-50%) scaleX(0)
+            transition: transform 0.3s ease
+        
+        &:hover::after 
+            transform: translateX(-50%) scaleX(1)
+
+    .last-updated
+        margin-top: 40px
+        font-style: italic
+        color: #999
+        font-size: 14px
+
 // ==========================================
 // АДАПТИВ
 // ==========================================
@@ -2522,8 +3030,6 @@ footer
                 top: 71% 
                 left: 95%
     
-
-
 @media (min-width: 1781px) and (max-width: 1919px)
     .panto
         background-size: cover
@@ -2755,10 +3261,7 @@ footer
 
     footer 
         .container-footer-info   
-            gap: 50px
-   
-
-        
+            gap: 50px 
 
 // ==========================================
 // 992px
@@ -2766,68 +3269,169 @@ footer
 @media (max-width: 992px)
     .burger-menu
         display: flex
+        flex-direction: column
+        justify-content: space-between
+        width: 28px
+        height: 20px
+        background: none
+        border: none
+        cursor: pointer
+        padding: 0
+        z-index: 1001
 
+        span
+            display: block
+            width: 100%
+            height: 2px
+            background: #FFFFFF
+            border-radius: 2px
+            transition: all 0.3s ease
+            transform-origin: center
+
+        &.active
+            span:nth-child(1)
+                transform: translateY(9px) rotate(45deg)
+            
+            span:nth-child(2)
+                opacity: 0
+                transform: scaleX(0)
+            
+            span:nth-child(3)
+                transform: translateY(-9px) rotate(-45deg)
+
+    // Навигация - выезжает справа
     .nav
         position: fixed
         top: 0
         right: -100%
-        width: 70%
-        max-width: 400px
+        width: 280px
+        max-width: 75%
         height: 100vh
-        background: #1E1E1E
-        flex-direction: column
-        justify-content: center
-        align-items: center
-        gap: 30px
-        padding: 0 30px 30px
+        background: #1E2833
+        padding: 80px 30px 30px
         transition: right 0.4s ease
+        flex-direction: column
+        align-items: flex-start
+        gap: 16px
         z-index: 1000
-        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.2)
+        overflow-y: auto
+        box-shadow: -4px 0 20px rgba(0, 0, 0, 0.2)
 
-        &.open
+        &.active
             right: 0
 
+        // Ссылки в меню
         a
             color: #FFFFFF !important
-            font-size: 20px
+            font-size: 18px
+            text-decoration: none
+            padding: 8px 0
+            transition: color 0.3s ease
+
+            &:hover
+                color: #E58411 !important
 
             svg path
                 fill: #FFFFFF !important
 
+        // Выпадающий список в мобильном меню
         .dropdown
-            // Делаем дропдаун всегда открытым в бургер-меню
+            width: 100%
+
             .dropdown-trigger
                 color: #FFFFFF !important
-                cursor: default  // Убираем курсор pointer
-                pointer-events: none  // Отключаем клики на триггер
-                justify-content: center
+                font-size: 18px
+                padding: 8px 0
+                display: flex
+                align-items: center
+                gap: 8px
+                pointer-events: none
 
                 svg path
                     fill: #FFFFFF !important
 
+                svg
+                    display: none
+
             .dropdown-menu
-                position: static  // Не позиционируем абсолютно
+                position: static
                 background: transparent
                 box-shadow: none
-                opacity: 1 !important  // Всегда видимый
-                visibility: visible !important  // Всегда видимый
+                padding: 8px 0 8px 20px
+                border-radius: 0
+                opacity: 1 !important
+                visibility: visible !important
                 transform: none !important
-                padding: 0
-                transition: none
-                width: 100%
+                display: block
+                max-height: 300px
+                overflow: hidden
+                transition: max-height 0.3s ease
+                margin-top: 0
 
-                li a
-                    color: rgba(255, 255, 255, 0.7) !important
-                    padding: 6px 0
-                    font-size: 16px
-                    text-align: center  // Центрируем
+                li
+                    a
+                        color: rgba(255, 255, 255, 0.7) !important
+                        font-size: 16px
+                        padding: 6px 0
+                        border-bottom: none
 
-                    &:hover
-                        background: transparent
-                        color: #E58411 !important
+                        &:hover
+                            color: #E58411 !important
+                            background: transparent
 
-                    &::after
-                        display: none
+                        &::after
+                            display: none
+
+    // Затемнение фона при открытом меню
+    body.menu-open
+        overflow: hidden
+
+        &::after
+            content: ''
+            position: fixed
+            top: 0
+            left: 0
+            width: 100%
+            height: 100%
+            background: rgba(0, 0, 0, 0.5)
+            z-index: 999
+            animation: fadeIn 0.3s ease
+
+    // Цвет бургера при скролле
+    .header.scrolled
+        .burger-menu span
+            background: #1E2833
+
+        .burger-menu.active span
+            background: #1E2833
+
+        .header-actions .busket svg path
+            fill: #1E2833
+
+    // Шапка на мобилках
+    .header
+        padding: 12px 0
+
+        .container
+            padding: 0 16px
+
+        .logo a
+            font-size: 20px
+
+    // Корзина на мобилках
+    .header-actions
+        gap: 30px
+
+        .busket svg
+            width: 22px
+            height: 25px
+
+        .cart-badge
+            width: 18px
+            height: 18px
+            font-size: 10px
+            top: -6px
+            right: 50px
 
     // Корзина остается видимой всегда
     .busket
@@ -2859,9 +3463,7 @@ footer
     .testimonials
         .testimonial-slide
             flex: 0 0 calc(50% - 15px)
-
-    
-
+ 
 // ==========================================
 // 768px
 // ==========================================
@@ -2922,7 +3524,6 @@ footer
                 max-width: 1440px
                 margin: 0 auto
                 padding: 0 30px
-
 
     .values-grid,
     .team-grid,
@@ -2991,6 +3592,87 @@ footer
                 width: 100%
                 margin: 0
 
+    .page-hero
+        padding: 100px 0 40px
+
+        h1
+            font-size: 32px
+
+    .page-content
+        padding: 40px 0 60px
+
+    .content-wrapper h2
+        font-size: 26px
+
+    .services-grid
+        grid-template-columns: 1fr
+
+
+    .input-wrapper
+        .input-with-svg
+            padding: 14px 50px 14px 18px
+            font-size: 14px
+
+        .input-icon
+            right: 6px
+
+            svg
+                width: 32px
+                height: 32px
+
+    .search-suggestions
+        top: calc(100% + 10px)
+        max-height: 300px
+        border-radius: 12px
+
+        .suggestion-item
+            padding: 8px 14px
+            gap: 10px
+
+            img
+                width: 32px
+                height: 32px
+
+            .suggestion-info
+                .suggestion-name
+                    font-size: 13px
+
+                .suggestion-price
+                    font-size: 13px
+
+    .cart-modal
+        width: 95%
+        max-height: 90vh
+        border-radius: 16px
+
+        .cart-modal-body
+            padding: 12px 16px
+            max-height: 300px
+
+        .cart-item
+            gap: 12px
+            padding: 10px 0
+
+            .cart-item-image
+                width: 48px
+                height: 48px
+
+            .cart-item-info
+                .cart-item-name
+                    font-size: 13px
+
+        .cart-modal-footer
+            padding: 12px 16px 16px
+
+            .cart-total
+                .cart-total-price
+                    font-size: 18px
+
+            .btn-checkout
+                padding: 12px
+                font-size: 14px
+
+
 @media (max-width: 600px) 
     .provide-desc 
         .provide-img 
@@ -3017,8 +3699,6 @@ footer
                     h2 
                         font-size: 28px
                         line-height: 28px  
-
-
 
 // ==========================================
 // 576px
@@ -3054,6 +3734,12 @@ footer
 
         &.active span:nth-child(3)
             transform: translateY(-7.5px) rotate(-45deg)
+
+    .header-actions
+
+        .cart-badge
+            right: 33px
+
 
     .busket svg
         width: 22px
@@ -3094,7 +3780,29 @@ footer
             .container 
                 padding: 0px 20px
     
+@media (max-width: 480px)
+    .input-wrapper
+        .input-with-svg
+            padding: 12px 44px 12px 16px
+            font-size: 13px
+            border-radius: 30px
 
+        .input-icon
+            svg
+                width: 28px
+                height: 28px
+
+    .search-suggestions
+        .suggestion-item
+            padding: 6px 12px
+
+            .suggestion-info
+                flex-direction: column
+                align-items: flex-start
+                gap: 2px
+
+                .suggestion-price
+                    font-size: 12px
 // ==========================================
 // 400px
 // ==========================================
@@ -3118,7 +3826,7 @@ footer
         .logo a
             font-size: 22px
         .nav
-            gap: 20px
+            gap: 10px
             a
                 font-size: 14px
 
@@ -3251,7 +3959,6 @@ footer
         max-width: 310px
         padding: 0 15px
 
-
 // ==========================================
 // СТРАНИЦА ОТЗЫВОВ (reviews.html)
 // ==========================================
@@ -3283,19 +3990,6 @@ footer
 
     .review-item
         .testimonial-card
-            height: auto
-            min-height: 350px
-            padding: 30px 20px 25px
-            border-radius: 20px
-            background: rgba(255, 255, 255, 0.75)
-            backdrop-filter: blur(12px)
-            border: 1px solid rgba(255, 255, 255, 0.3)
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06)
-            display: flex
-            flex-direction: column
-            align-items: center
-            text-align: center
-
             .card-content
                 width: 100%
 
@@ -3360,3 +4054,377 @@ footer
         h1
             font-size: 40px
 
+
+/* ==========================================
+   СТРАНИЦА ОФОРМЛЕНИЯ ЗАКАЗА
+   ========================================== */
+
+.checkout-section
+    padding: 40px 0 80px
+
+.checkout-layout
+    display: grid
+    grid-template-columns: 1fr 380px
+    gap: 40px
+
+    @media (max-width: 992px)
+        grid-template-columns: 1fr
+
+/* Левая колонка - форма */
+.checkout-form
+    background: white
+    padding: 40px
+    border-radius: 20px
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06)
+
+    h2
+        font-size: 24px
+        color: #1E2833
+        margin-bottom: 24px
+
+    .form-group
+        margin-bottom: 20px
+
+        label
+            font-family: $Gilroy-Regular
+            display: block
+            font-size: 14px
+            font-weight: 500
+            color: #1E2833
+            margin-bottom: 6px
+
+        input,
+        textarea
+            font-family: $Gilroy-Regular
+            width: 100%
+            padding: 12px 16px
+            border: 2px solid #e0e0e0
+            border-radius: 12px
+            font-size: 16px
+            transition: border-color 0.3s ease
+
+            &:focus
+                outline: none
+                border-color: #E58411
+                box-shadow: 0 0 0 4px rgba(229, 132, 17, 0.1)
+
+            &.error
+                border-color: #e74c3c
+
+    .btn-place-order
+        width: 100%
+        padding: 16px
+        background: #E58411
+        color: white
+        border: none
+        border-radius: 12px
+        font-size: 18px
+        font-weight: 600
+        cursor: pointer
+        transition: background 0.3s ease, transform 0.2s ease
+
+        &:hover
+            background: #c96f0e
+
+        &:active
+            transform: scale(0.98)
+
+        &:disabled
+            background: #ccc
+            cursor: not-allowed
+
+/* Правая колонка - итоги */
+.checkout-summary
+    background: white
+    padding: 30px
+    border-radius: 20px
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06)
+    align-self: start
+    position: sticky
+    top: 100px
+
+    h2
+        font-size: 20px
+        color: #1E2833
+        margin-bottom: 20px
+        padding-bottom: 16px
+        border-bottom: 1px solid #f0ebe6
+
+    .summary-items
+        max-height: 300px
+        overflow-y: auto
+        margin-bottom: 20px
+
+        &::-webkit-scrollbar
+            width: 4px
+
+        &::-webkit-scrollbar-thumb
+            background: #E58411
+            border-radius: 10px
+
+    .summary-item
+        display: flex
+        align-items: center
+        gap: 12px
+        padding: 10px 0
+        border-bottom: 1px solid #f5f0eb
+
+        &:last-child
+            border-bottom: none
+
+        .summary-item-image
+            width: 50px
+            height: 50px
+            border-radius: 10px
+            overflow: hidden
+            flex-shrink: 0
+
+            img
+                width: 100%
+                height: 100%
+                object-fit: cover
+
+        .summary-item-info
+            flex: 1
+
+            .summary-item-name
+                font-size: 14px
+                font-weight: 500
+                color: #1E2833
+                margin: 0
+                margin-bottom: 10px
+                font-family: $Gilroy-Regular
+
+            .summary-item-qty
+                font-size: 12px
+                color: #999
+                margin: 0
+
+        .summary-item-right
+            display: flex
+            flex-direction: column-reverse
+            align-items: flex-end
+            gap: 25px
+            padding-right: 10px
+
+            .summary-item-total 
+                font-size: 20px
+                font-family: $Gilroy-Bold
+
+        .summary-item-price
+            font-size: 14px
+            font-weight: 600
+            color: #E58411
+            margin-bottom: 12px
+            font-family: $Gilroy-Regular
+
+    .empty-cart
+        text-align: center
+        padding: 20px 0
+
+        p
+            color: #999
+            margin-bottom: 16px
+
+        .btn-primary
+            display: inline-block
+            background: #E58411
+            color: white
+            padding: 10px 24px
+            border-radius: 50px
+            text-decoration: none
+            transition: background 0.3s ease
+
+            &:hover
+                background: #c96f0e
+
+    .summary-totals
+        border-top: 2px solid #f0ebe6
+        padding-top: 16px
+
+        .summary-row
+            font-family: $Gilroy-Regular
+            display: flex
+            justify-content: space-between
+            padding: 8px 0
+            font-size: 16px
+            color: #666
+
+            &.total
+                font-size: 20px
+                font-weight: 700
+                color: #1E2833
+                border-top: 1px solid #f0ebe6
+                margin-top: 8px
+                padding-top: 16px
+
+                span:last-child
+                    color: #E58411
+
+/* ==========================================
+   ПОПАП ПОДТВЕРЖДЕНИЯ УДАЛЕНИЯ
+   ========================================== */
+
+.confirm-overlay
+    position: fixed
+    top: 0
+    left: 0
+    width: 100%
+    height: 100%
+    background: rgba(0, 0, 0, 0.5)
+    z-index: 10000
+    display: none
+    justify-content: center
+    align-items: center
+    animation: fadeIn 0.3s ease
+
+    &.active
+        display: flex
+
+.confirm-modal
+    background: white
+    border-radius: 20px
+    max-width: 420px
+    width: 90%
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3)
+    animation: slideUp 0.3s ease
+
+    .confirm-modal-header
+        display: flex
+        justify-content: space-between
+        align-items: center
+        padding: 20px 24px
+        border-bottom: 1px solid #f0ebe6
+
+        h3
+            font-size: 18px
+            font-weight: 600
+            color: #1E2833
+            margin: 0
+
+        .confirm-close
+            background: none
+            border: none
+            font-size: 20px
+            color: #999
+            cursor: pointer
+            transition: color 0.3s ease
+            padding: 4px 8px
+            line-height: 1
+
+            &:hover
+                color: #1E2833
+
+    .confirm-modal-body
+        padding: 24px
+
+        p
+            font-size: 15px
+            color: #666
+            text-align: center
+            margin: 0 0 8px 0
+
+            &.confirm-item-name
+                font-weight: 600
+                color: #1E2833
+                font-size: 17px
+                margin-top: 4px
+
+    .confirm-modal-footer
+        display: flex
+        gap: 12px
+        padding: 16px 24px 24px
+        border-top: 1px solid #f0ebe6
+
+        .confirm-btn
+            flex: 1
+            padding: 12px
+            border: none
+            border-radius: 12px
+            font-size: 15px
+            font-weight: 600
+            cursor: pointer
+            transition: all 0.3s ease
+
+            &.confirm-cancel
+                background: #f5f0eb
+                color: #666
+
+                &:hover
+                    background: #e8e0d8
+
+            &.confirm-remove
+                background: #e74c3c
+                color: white
+
+                &:hover
+                    background: #c0392b
+
+            &:active
+                transform: scale(0.96)
+
+/* Анимации */
+@keyframes fadeIn
+    from
+        opacity: 0
+    to
+        opacity: 1
+
+@keyframes slideUp
+    from
+        opacity: 0
+        transform: translateY(30px) scale(0.95)
+    to
+        opacity: 1
+        transform: translateY(0) scale(1)
+
+.qty-btn
+    font-family: $Gilroy-Regular
+    width: 28px
+    height: 28px
+    border-radius: 50%
+    border: 1px solid #e0e0e0
+    background: white
+    cursor: pointer
+    font-size: 16px
+    display: flex
+    align-items: center
+    justify-content: center
+    transition: all 0.2s ease
+    color: #1E2833
+    user-select: none
+
+    &:hover
+        background: #E58411
+        color: white
+        border-color: #E58411
+
+    &:active
+        transform: scale(0.9)
+
+// Количество товара
+.qty-number
+    font-family: $Gilroy-Regular
+    font-size: 14px
+    font-weight: 600
+    min-width: 24px
+    text-align: center
+    color: #1E2833
+
+// Крестик удаления (везде одинаковый)
+.remove-btn
+    background: none
+    border: none
+    color: #ccc
+    cursor: pointer
+    font-size: 16px
+    padding: 4px 6px
+    transition: color 0.3s ease, transform 0.2s ease
+
+    &:hover
+        color: #e74c3c
+        transform: scale(1.2)
+
+.summary-item-controls
+    display: flex
+    align-items: center
