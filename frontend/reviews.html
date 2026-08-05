@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/style.css">
     <title>Reviews | Panto</title>
 </head>
+
 <body>
     <div id="header-placeholder"></div>
 
@@ -18,13 +20,25 @@
             </div>
         </section>
 
-        <!-- Все отзывы — ТА ЖЕ СТРУКТУРА что и на главной, но в виде сетки -->
+        <!-- Все отзывы в виде сетки -->
         <section class="testimonials reviews-page">
             <div class="container">
                 <div class="testimonials-info">
                     <p class="testimonials-info__material">All Reviews</p>
                     <h2>What Our Clients Say</h2>
-                    
+
+                    <!-- Статистика -->
+                    <!-- <div class="reviews-stats" id="reviewsStats">
+                        <div class="stat-item">
+                            <span class="stat-number" id="totalReviews">0</span>
+                            <span class="stat-label">Total Reviews</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="avgRating">0.0</span>
+                            <span class="stat-label">Average Rating</span>
+                        </div>
+                    </div> -->
+
                     <!-- СЕТКА ВМЕСТО СЛАЙДЕРА -->
                     <div class="reviews-grid" id="reviewsGrid">
                         <!-- Отзывы будут загружены через JS -->
@@ -33,12 +47,14 @@
                     <div class="testimonials-info-link">
                         <a href="index.html">Back to Home
                             <svg width="48" height="24" viewBox="0 0 48 24" fill="none">
-                                <path d="M4.5 12.4005H42M36.6 17.8005C38.0324 15.1739 42 12.4005 42 12.4005C42 12.4005 37.5119 9.44891 36.6 7.00049" stroke="#E58411" stroke-linecap="square"/>
+                                <path
+                                    d="M4.5 12.4005H42M36.6 17.8005C38.0324 15.1739 42 12.4005 42 12.4005C42 12.4005 37.5119 9.44891 36.6 7.00049"
+                                    stroke="#E58411" stroke-linecap="square" />
                             </svg>
                         </a>
                         <button class="review-btn" onclick="openReviewForm()">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                                <path d="M12 5V19M5 12H19" stroke="white" stroke-width="2" stroke-linecap="square"/>
+                                <path d="M12 5V19M5 12H19" stroke="white" stroke-width="2" stroke-linecap="square" />
                             </svg>
                             Leave a Review
                         </button>
@@ -55,12 +71,14 @@
                                 <div class="form-group">
                                     <label>Your Photo</label>
                                     <div class="photo-upload">
-                                        <input type="file" id="photoInput" accept="image/*" onchange="previewPhoto(event)">
+                                        <input type="file" id="photoInput" accept="image/*"
+                                            onchange="previewPhoto(event)">
                                         <label for="photoInput" class="photo-label">
                                             <div class="photo-placeholder" id="photoPlaceholder">
                                                 <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
-                                                    <path d="M12 5V19M5 12H19" stroke="#E58411" stroke-width="2" stroke-linecap="square"/>
-                                                    <circle cx="12" cy="12" r="10" stroke="#E58411" stroke-width="2"/>
+                                                    <path d="M12 5V19M5 12H19" stroke="#E58411" stroke-width="2"
+                                                        stroke-linecap="square" />
+                                                    <circle cx="12" cy="12" r="10" stroke="#E58411" stroke-width="2" />
                                                 </svg>
                                                 <span>Upload your photo</span>
                                             </div>
@@ -80,7 +98,7 @@
                                 </div>
                                 <div class="form-group">
                                     <label>Rating</label>
-                                    <div class="stars">
+                                    <div class="stars" id="starRating">
                                         <span onclick="setStar(1)">☆</span>
                                         <span onclick="setStar(2)">☆</span>
                                         <span onclick="setStar(3)">☆</span>
@@ -90,7 +108,8 @@
                                 </div>
                                 <div class="form-group">
                                     <label>Your Review</label>
-                                    <textarea id="reviewText" rows="4" placeholder="Share your experience..."></textarea>
+                                    <textarea id="reviewText" rows="4"
+                                        placeholder="Share your experience..."></textarea>
                                 </div>
                                 <button type="submit" class="submit-review">Submit Review</button>
                             </form>
@@ -105,12 +124,13 @@
 
     <button id="scrollTopBtn" class="scroll-top">
         <svg width="27" height="27" viewBox="0 0 27 27" fill="none">
-            <path d="M13.4789 21.7393L13.4789 4.52918M19.3485 10.3987C16.4935 8.84176 13.4789 4.52918 13.4789 4.52918C13.4789 4.52918 10.2707 9.40747 7.60938 10.3987" stroke="white" stroke-width="2.17391" stroke-linecap="square"/>
+            <path
+                d="M13.4789 21.7393L13.4789 4.52918M19.3485 10.3987C16.4935 8.84176 13.4789 4.52918 13.4789 4.52918C13.4789 4.52918 10.2707 9.40747 7.60938 10.3987"
+                stroke="white" stroke-width="2.17391" stroke-linecap="square" />
         </svg>
     </button>
 
-    <script src="js/loader.js"></script>
-    <script src="js/script.js"></script>
-    <script src="js/reviews-loader.js"></script>
+    <script type="module" src="js/reviews-page.js"></script>
 </body>
+
 </html>

@@ -1,4 +1,3 @@
-import { api } from '../api.js';
 
 // Универсальная функция отправки формы
 export async function handleFormSubmit(formId, submitFn, successCallback) {
