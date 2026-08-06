@@ -3,7 +3,7 @@
 <img width="1900" height="899" alt="image" src="https://github.com/user-attachments/assets/7a844989-9184-44f4-9dd0-2030d9dbf813" />
 
 Полнофункциональный интернет-магазин мебели с админ-панелью, корзиной, личным кабинетом и системой заказов. Разработан на чистом JavaScript с бэкендом на Node.js + Express и SQLite. 
-За основу взят <a href="https://www.figma.com/design/6Z5fyYdPfgcSEMVQA9qNyP/Panto---Furniture-Landing-Page-Design--Community-?node-id=131-1408&p=f&t=3Z0GNV7EwmD2R7IL-0">макет</a>.
+За основу взят <a href="https://www.figma.com/design/6Z5fyYdPfgcSEMVQA9qNyP/Panto---Furniture-Landing-Page-Design--Community-?node-id=131-1408&p=f&t=3Z0GNV7EwmD2R7IL-0" target="_blank">макет</a>.
 
 ---
 
