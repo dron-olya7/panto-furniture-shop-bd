@@ -3,6 +3,8 @@
 // ==========================================
 import { loadPartials } from './loaders/loader.js';
 import { openCart, closeCart, addToCart, updateCartBadge } from './cart.js';
+import { initUserMenu } from './user-menu.js';
+
 
 // Делаем функции глобальными для HTML onclick
 window.openCart = openCart;
@@ -33,8 +35,12 @@ document.addEventListener('DOMContentLoaded', async function () {
         await loadPartials();
         console.log('✅ All partials loaded');
 
+        initUserMenu();
+
+
         // Эффект шапки при скролле
         initHeaderScroll();
+        
 
         let currentPage = 1;
         let selectedCategories = ['all'];

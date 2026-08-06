@@ -4,6 +4,7 @@
 import { loadPartials } from './loaders/loader.js';
 import { openCart, updateCartBadge } from './cart.js';
 
+
 // Делаем функции глобальными
 window.openCart = openCart;
 
@@ -28,6 +29,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         // Эффект шапки при скролле
         initHeaderScroll();
+
+      
 
         // Открытие корзины по клику
         document.querySelector('.busket')?.addEventListener('click', function(e) {

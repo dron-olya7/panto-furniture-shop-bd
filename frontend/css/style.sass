@@ -91,7 +91,6 @@ p
 
         .burger-menu.active span
             background: #1E1E1E
-
 // ==========================================
 // LOGO
 // ==========================================
@@ -524,6 +523,7 @@ p
         background: #0d1b39
         color: white
         border-radius: 50%
+        border: 1px solid #E58411
         width: 20px
         height: 20px
         font-size: 11px
@@ -534,6 +534,7 @@ p
         box-shadow: 0 2px 8px rgba(229, 132, 17, 0.3)
         display: none
 
+    
 // ==========================================
 // HERO (PANTO)
 // ==========================================
@@ -3000,966 +3001,6 @@ footer
         font-size: 14px
 
 // ==========================================
-// АДАПТИВ
-// ==========================================
-@media (min-width: 1920px) 
-    .panto 
-        position: relative
-        height: 1200px // или другая высота для больших экранов
-        padding-top: 120px // можно увеличить отступы
-        background-image: url(../image/background.png)
-        background-repeat: no-repeat
-        background-position: bottom
-        background-size: cover
-
-    .panto-hotspots
-        .hotspot
-            &:nth-child(1)
-                top: 58% 
-                left: 20%
-
-            &:nth-child(2)
-                top: 61% 
-                left: 7%
-
-            &:nth-child(3)
-                top: 67% 
-                left: 55%
-
-            &:nth-child(4)
-                top: 71% 
-                left: 95%
-    
-@media (min-width: 1781px) and (max-width: 1919px)
-    .panto
-        background-size: cover
-
-    .panto-hotspots
-        .hotspot
-            &:nth-child(1)
-                top: 48% 
-                left: 21%
-
-            &:nth-child(2)
-                top: 54% 
-                left: 7%
-
-            &:nth-child(3)
-                top: 59% 
-                left: 55%
-
-            &:nth-child(4)
-                top: 66% 
-                left: 95%
-
-@media (min-width: 1601px) and (max-width: 1780px)
-    .panto
-        background-size: cover
-
-    .panto-hotspots
-        .hotspot
-            &:nth-child(1)
-                top: 55% 
-                left: 21%
-
-            &:nth-child(2)
-                top: 61% 
-                left: 7%
-
-            &:nth-child(3)
-                top: 65% 
-                left: 55%
-
-            &:nth-child(4)
-                top: 72% 
-                left: 95%
-
-@media (min-width: 1501px) and (max-width: 1600px)
-    .panto
-        background-size: cover
-
-    .panto-hotspots
-        .hotspot
-            &:nth-child(1)
-                top: 58% 
-                left: 21%
-
-            &:nth-child(2)
-                top: 63% 
-                left: 7%
-
-            &:nth-child(3)
-                top: 65% 
-                left: 55%
-
-            &:nth-child(4)
-                top: 72% 
-                left: 95%
-
-@media (min-width: 1441px) and (max-width: 1500px)
-    .panto
-        background-size: cover
-
-    .panto-hotspots
-        .hotspot
-            &:nth-child(1)
-                top: 60% 
-                left: 21%
-
-            &:nth-child(2)
-                top: 65% 
-                left: 7%
-
-            &:nth-child(3)
-                top: 69% 
-                left: 55%
-
-            &:nth-child(4)
-                top: 74% 
-                left: 95%
-
-@media (min-width: 1201px) and (max-width: 1360px)
-    .panto-hotspots
-            .hotspot
-                &:nth-child(1)
-                    top: 69% 
-                    left: 18%
-
-                &:nth-child(2)
-                    top: 72% 
-                    left: 4%
-
-                &:nth-child(3)
-                    top: 75% 
-                    left: 55%
-
-                &:nth-child(4)
-                    top: 79% 
-                    left: 94%
-
-// ==========================================
-// 1200px
-// ==========================================
-@media (max-width: 1200px)
-    .panto
-        position: relative
-        height: 1084px
-        padding-top: 100px
-        background-image: url(../image/background.png)
-        background-repeat: no-repeat
-        background-position: bottom
-        background-size: cover
-        .panto-hotspots 
-            display: none
-    h1
-        font-size: 72px
-
-    .container
-        padding: 0 60px
-
-    .choose
-        .container
-            flex-direction: column
-            gap: 30px
-        h2
-            display: none
-        .choose-title-adapt
-            display: block
-
-    .provide-info
-        padding-right: 0
-        h2
-            font-size: 32px
-
-    .provide-desc 
-        .provide-img 
-            width: 40%
-
-
-    .materials-info
-        padding: 30px 0 0 0
-        h2
-            font-size: 32px
-
-    .materials 
-        .materials-desc 
-            .container 
-                .materials-info 
-                    padding-top: 0
-
-                    h2
-                        padding-right: 0
-                        font-size: 32px
-
-    .testimonials
-        .testimonial-card-info
-            width: 100%
-            margin: 0 18px 18px
-            padding: 20px 0 0
-            background-image: url(../image/review/back-review.svg)
-            background-repeat: no-repeat
-            background-position: bottom
-            background-size: cover
-            border-radius: 18px
-
-        .testimonial-slide
-            flex: 0 0 calc(50% - 15px)
-
-        .testimonials-btn
-            width: 44px
-            height: 44px
-            &.prev
-                left: 4%
-            &.next
-                right: 4%
-
-    .slider
-        padding: 0
-
-        .slider-btn
-            &.prev
-                left: -1%
-            &.next
-                right: -1%
-
-    .values-grid,
-    .team-grid,
-    .related-grid
-        grid-template-columns: repeat(2, 1fr)
-
-    .about-story .about-grid
-        flex-direction: column
-
-    .contact-grid
-        flex-direction: column
-
-    .shop-layout
-        flex-direction: column
-
-    .shop-filters
-        flex: 1
-
-    .products-grid
-        grid-template-columns: repeat(2, 1fr)
-
-    .product-detail-grid
-        flex-direction: column
-
-@media (max-width: 1024px)
-    .provide-desc, .materials
-        gap: 20px
-
-        .provide-img, .materials-img
-            img
-                width: 100%
-        
-        .provide-info
-            padding-top: 50px
-        
-        .materials-info
-            padding-top: 0
-
-    footer 
-        .container-footer-info   
-            gap: 50px 
-
-// ==========================================
-// 992px
-// ==========================================
-@media (max-width: 992px)
-    .burger-menu
-        display: flex
-        flex-direction: column
-        justify-content: space-between
-        width: 28px
-        height: 20px
-        background: none
-        border: none
-        cursor: pointer
-        padding: 0
-        z-index: 1001
-
-        span
-            display: block
-            width: 100%
-            height: 2px
-            background: #FFFFFF
-            border-radius: 2px
-            transition: all 0.3s ease
-            transform-origin: center
-
-        &.active
-            span:nth-child(1)
-                transform: translateY(9px) rotate(45deg)
-            
-            span:nth-child(2)
-                opacity: 0
-                transform: scaleX(0)
-            
-            span:nth-child(3)
-                transform: translateY(-9px) rotate(-45deg)
-
-    // Навигация - выезжает справа
-    .nav
-        position: fixed
-        top: 0
-        right: -100%
-        width: 280px
-        max-width: 75%
-        height: 100vh
-        background: #1E2833
-        padding: 80px 30px 30px
-        transition: right 0.4s ease
-        flex-direction: column
-        align-items: flex-start
-        gap: 16px
-        z-index: 1000
-        overflow-y: auto
-        box-shadow: -4px 0 20px rgba(0, 0, 0, 0.2)
-
-        &.active
-            right: 0
-
-        // Ссылки в меню
-        a
-            color: #FFFFFF !important
-            font-size: 18px
-            text-decoration: none
-            padding: 8px 0
-            transition: color 0.3s ease
-
-            &:hover
-                color: #E58411 !important
-
-            svg path
-                fill: #FFFFFF !important
-
-        // Выпадающий список в мобильном меню
-        .dropdown
-            width: 100%
-
-            .dropdown-trigger
-                color: #FFFFFF !important
-                font-size: 18px
-                padding: 8px 0
-                display: flex
-                align-items: center
-                gap: 8px
-                pointer-events: none
-
-                svg path
-                    fill: #FFFFFF !important
-
-                svg
-                    display: none
-
-            .dropdown-menu
-                position: static
-                background: transparent
-                box-shadow: none
-                padding: 8px 0 8px 20px
-                border-radius: 0
-                opacity: 1 !important
-                visibility: visible !important
-                transform: none !important
-                display: block
-                max-height: 300px
-                overflow: hidden
-                transition: max-height 0.3s ease
-                margin-top: 0
-
-                li
-                    a
-                        color: rgba(255, 255, 255, 0.7) !important
-                        font-size: 16px
-                        padding: 6px 0
-                        border-bottom: none
-
-                        &:hover
-                            color: #E58411 !important
-                            background: transparent
-
-                        &::after
-                            display: none
-
-    // Затемнение фона при открытом меню
-    body.menu-open
-        overflow: hidden
-
-        &::after
-            content: ''
-            position: fixed
-            top: 0
-            left: 0
-            width: 100%
-            height: 100%
-            background: rgba(0, 0, 0, 0.5)
-            z-index: 999
-            animation: fadeIn 0.3s ease
-
-    // Цвет бургера при скролле
-    .header.scrolled
-        .burger-menu span
-            background: #1E2833
-
-        .burger-menu.active span
-            background: #1E2833
-
-        .header-actions .busket svg path
-            fill: #1E2833
-
-    // Шапка на мобилках
-    .header
-        padding: 12px 0
-
-        .container
-            padding: 0 16px
-
-        .logo a
-            font-size: 20px
-
-    // Корзина на мобилках
-    .header-actions
-        gap: 30px
-
-        .busket svg
-            width: 22px
-            height: 25px
-
-        .cart-badge
-            width: 18px
-            height: 18px
-            font-size: 10px
-            top: -6px
-            right: 50px
-
-    // Корзина остается видимой всегда
-    .busket
-        display: flex !important
-
-    // Хедер при скролле
-    .header.scrolled
-        .burger-menu span
-            background: #1E1E1E
-
-        .burger-menu.active span
-            background: #1E1E1E
-
-        .header-actions .busket svg path
-            fill: #1E1E1E
-
-        .header-actions .busket:hover svg path
-            fill: #E58411
-
-    .slider
-        padding: 0 35px
-        max-width: 765px
-
-    .provide-desc 
-        .provide-img 
-            margin-right: 0
-    
-
-    .testimonials
-        .testimonial-slide
-            flex: 0 0 calc(50% - 15px)
- 
-// ==========================================
-// 768px
-// ==========================================
-@media (max-width: 768px)
-    h1 
-        font-size: 48px
-
-    .panto_desc p 
-        font-family: "Gilroy-Regular", sans-serif
-        font-size: 18px
-    
-    .container
-        padding: 0 30px
-
-    .choose-cards 
-        flex-wrap: wrap
-        justify-content: space-between
-        .choose-card 
-            p 
-                width: 100%
-
-    .slider
-        padding: 0 30px
-        max-width: 500px
-
-        .slider-btn
-            width: 32px
-            height: 32px
-
-            &.prev
-                left: 5px
-            &.next
-                right: 5px
-
-    .provide-desc
-        gap: 0px
-        flex-direction: column
-
-        .provide-img
-            padding: 0 30px 0 0
-
-        .provide-info
-            padding-right: 0
-            padding-top: 0
-            padding-left: 0
-            max-width: 100%
-
-    .materials
-        flex-direction: column-reverse
-        gap: 0
-        
-        .materials-info 
-            padding: 0 0 0 0
-            max-width: 100%
-
-        .materials-desc 
-            .container 
-                max-width: 1440px
-                margin: 0 auto
-                padding: 0 30px
-
-    .values-grid,
-    .team-grid,
-    .related-grid,
-    .products-grid
-        grid-template-columns: 1fr
-
-    .about-stats
-        flex-direction: column
-        gap: 20px
-
-    .page-hero
-        padding: 140px 0 60px
-        h1
-            font-size: 40px
-
-    .contact-form
-        padding: 30px 20px
-
-    .product-images .product-main-image img
-        height: 250px
-
-    .product-info-detail h1
-        font-size: 28px
-
-    .product-actions
-        flex-direction: column
-        .btn-add-to-cart
-            width: 100%
-        .btn-wishlist
-            width: 100%
-            height: 48px
-
-    .shop-header
-        flex-direction: column
-        gap: 12px
-        align-items: flex-start
-
-    .shop-filters
-        padding: 20px
-
-    .testimonials
-        .testimonial-slide
-            flex: 0 0 100%
-        .testimonials-container
-            margin: 0 35px
-        .testimonials-btn
-            width: 36px
-            height: 36px
-            &.prev
-                left: 5%
-            &.next
-                right: 5%
-        .testimonial-card
-            height: 420px
-
-    .container-footer-info
-        flex-wrap: wrap
-
-
-    footer
-        .container-footer
-            padding: 0 30px
-            
-            .container-footer-info-description 
-                width: 100%
-                margin: 0
-
-    .page-hero
-        padding: 100px 0 40px
-
-        h1
-            font-size: 32px
-
-    .page-content
-        padding: 40px 0 60px
-
-    .content-wrapper h2
-        font-size: 26px
-
-    .services-grid
-        grid-template-columns: 1fr
-
-
-    .input-wrapper
-        .input-with-svg
-            padding: 14px 50px 14px 18px
-            font-size: 14px
-
-        .input-icon
-            right: 6px
-
-            svg
-                width: 32px
-                height: 32px
-
-    .search-suggestions
-        top: calc(100% + 10px)
-        max-height: 300px
-        border-radius: 12px
-
-        .suggestion-item
-            padding: 8px 14px
-            gap: 10px
-
-            img
-                width: 32px
-                height: 32px
-
-            .suggestion-info
-                .suggestion-name
-                    font-size: 13px
-
-                .suggestion-price
-                    font-size: 13px
-
-    .cart-modal
-        width: 95%
-        max-height: 90vh
-        border-radius: 16px
-
-        .cart-modal-body
-            padding: 12px 16px
-            max-height: 300px
-
-        .cart-item
-            gap: 12px
-            padding: 10px 0
-
-            .cart-item-image
-                width: 48px
-                height: 48px
-
-            .cart-item-info
-                .cart-item-name
-                    font-size: 13px
-
-        .cart-modal-footer
-            padding: 12px 16px 16px
-
-            .cart-total
-                .cart-total-price
-                    font-size: 18px
-
-            .btn-checkout
-                padding: 12px
-                font-size: 14px
-
-
-@media (max-width: 600px) 
-    .provide-desc 
-        .provide-img 
-            width: 100%
-
-    .provide-info 
-        h2
-            font-size: 28px
-            line-height: 28px     
-
-        .provide-info__exper 
-            font-size: 16px
-        p
-            font-size: 16px
-
-    .materials 
-        .materials-desc 
-            .materials-img 
-                width: 100%
-                margin-left: 0
-
-            .container 
-                .materials-info 
-                    h2 
-                        font-size: 28px
-                        line-height: 28px  
-
-// ==========================================
-// 576px
-// ==========================================
-@media (max-width: 576px)
-    .container
-        padding: 0 20px
-
-    h1
-        font-size: 40px
-
-    h2
-        font-size: 28px
-
-    .nav
-        width: 85%
-
-        a
-            font-size: 18px
-
-    .header-actions
-        gap: 15px
-
-    .burger-menu
-        width: 24px
-        height: 17px
-
-        span
-            height: 2px
-
-        &.active span:nth-child(1)
-            transform: translateY(7.5px) rotate(45deg)
-
-        &.active span:nth-child(3)
-            transform: translateY(-7.5px) rotate(-45deg)
-
-    .header-actions
-
-        .cart-badge
-            right: 33px
-
-
-    .busket svg
-        width: 22px
-        height: 25px
-
-    .slider
-        padding: 0 30px
-        max-width: 400px
-
-        .slider-btn
-            width: 32px
-            height: 32px
-
-            &.prev
-                left: 5px
-            &.next
-                right: 5px
-
-    .testimonials
-        .testimonials-container
-            margin: 0 25px
-        .testimonials-btn
-            width: 32px
-            height: 32px
-        .testimonial-card
-            height: 380px
-            .testimonial-text
-                padding: 0 20px
-                font-size: 13px
-            .testimonial-card-info
-                margin: 0 12px 12px
-                &__img img
-                    width: 50px
-                    height: 50px
-
-    .materials 
-        .materials-desc 
-            .container 
-                padding: 0px 20px
-    
-@media (max-width: 480px)
-    .input-wrapper
-        .input-with-svg
-            padding: 12px 44px 12px 16px
-            font-size: 13px
-            border-radius: 30px
-
-        .input-icon
-            svg
-                width: 28px
-                height: 28px
-
-    .search-suggestions
-        .suggestion-item
-            padding: 6px 12px
-
-            .suggestion-info
-                flex-direction: column
-                align-items: flex-start
-                gap: 2px
-
-                .suggestion-price
-                    font-size: 12px
-// ==========================================
-// 400px
-// ==========================================
-@media (max-width: 425px)
-    .container
-        padding: 0 15px
-
-    .panto
-        height: 800px
-        h1
-            font-size: 32px
-            padding: 20px 0 0 
-        .panto_desc p
-            font-size: 16px
-
-    .header
-        padding: 20px 0
-        .container
-            flex-wrap: wrap
-            gap: 10px
-        .logo a
-            font-size: 22px
-        .nav
-            gap: 10px
-            a
-                font-size: 14px
-
-    .choose, .products, .provide, .materials, .testimonials
-        padding: 40px 0
-
-    .provide-info 
-        h2
-            font-size: 28px
-            line-height: 28px     
-
-        .provide-info__exper 
-            font-size: 16px
-        p
-            font-size: 16px
-
-
-    .choose-card 
-        p 
-            width: 100%
-
-    .provide-desc 
-        .provide-img 
-            padding: 0 15px 0 0
-
-        .provide-info 
-            padding-right: 0
-            padding-left: 0
-
-    .materials 
-        .materials-info 
-            padding: 0 
-            h2
-                font-size: 28px   
-                line-height: 28px            
-
-        .materials-desc
-            .container 
-                padding: 0 15px
-
-            .materials-info 
-                h2 
-                    font-size: 28px
-                    line-height: 28px
-
-    
-    
-
-
-
-    .slider  
-        max-width: 375px
-        padding: 0 15px
-        .slide 
-            padding: 0
-    
-    .tabs
-        margin-bottom: 30px
-
-    .view_all a 
-        padding: 8px 30px
-        font-size: 16px
-
-    .testimonials
-        h2 
-            margin-bottom: 20px
-        .testimonials-info__material
-            font-size: 16px
-            margin: 0
-        .testimonials-info-link
-            margin-top: 30px
-            margin-bottom: 0
-            a
-                padding: 8px 30px
-                font-size: 16px
-                width: 221px
-
-        .testimonials-slider 
-            padding: 0
-
-            .testimonials-container 
-                margin: 0
-
-        .testimonial-card
-            height: 340px
-            .testimonial-text
-                font-size: 12px
-                padding: 0 15px
-            .testimonial-card-info
-                background-position: top
-                &__img img
-                    width: 40px
-                    height: 40px
-                &-name h4
-                    font-size: 16px
-
-        .testimonials-btn.next 
-            right: 0
-
-        .testimonials-btn.prev 
-            left: 0
-
-
-        .review-modal 
-            background: #FFFFFF
-            padding: 20px
-    
-
-    footer 
-        .container-footer 
-            padding: 0 15px
-
-            &-info 
-                padding: 40px 0
-                gap: 30px
-
-            &-link 
-                justify-content: space-between
-                flex-direction: column
-                gap: 20px
-                padding-bottom: 40px
-
-@media (max-width: 375px) 
-    .slider 
-        max-width: 320px
-        padding: 0 15px
-
-@media (max-width: 320px) 
-    .slider 
-        max-width: 310px
-        padding: 0 15px
-
-// ==========================================
 // СТРАНИЦА ОТЗЫВОВ (reviews.html)
 // ==========================================
 
@@ -4039,21 +3080,6 @@ footer
                 svg
                     width: 16px
                     height: 15px
-
-// Адаптив для страницы отзывов
-@media (max-width: 1200px)
-    .reviews-page .reviews-grid
-        grid-template-columns: repeat(2, 1fr)
-
-@media (max-width: 768px)
-    .reviews-page .reviews-grid
-        grid-template-columns: 1fr
-
-    .reviews-hero
-        padding: 140px 0 60px
-        h1
-            font-size: 40px
-
 
 /* ==========================================
    СТРАНИЦА ОФОРМЛЕНИЯ ЗАКАЗА
@@ -4428,3 +3454,1595 @@ footer
 .summary-item-controls
     display: flex
     align-items: center
+
+/* ==========================================
+   МЕНЮ ПОЛЬЗОВАТЕЛЯ
+   ========================================== */
+
+.header-actions
+    position: relative
+    display: flex
+    align-items: center
+    gap: 16px
+
+.user-icon
+    display: flex
+    align-items: center
+    position: relative
+    cursor: pointer
+    transition: transform 0.2s ease
+
+    svg
+        path,
+        circle
+            stroke: #FFFFFF
+            transition: stroke 0.3s ease
+
+    &:hover
+        
+
+        svg path,
+        svg circle
+            stroke: #E58411
+
+    .user-badge
+        position: absolute
+        top: -6px
+        right: -6px
+        background: #E58411
+        color: #FFFFFF
+        border-radius: 50%
+        width: 18px
+        height: 18px
+        font-size: 10px
+        font-weight: 600
+        display: flex
+        align-items: center
+        justify-content: center
+
+.header.scrolled .user-icon svg path,
+.header.scrolled .user-icon svg circle
+    stroke: #E58411
+
+.user-dropdown
+    margin-right: 200px
+    position: absolute
+    top: calc(100% + 12px)
+    right: 0
+    background: #FFFFFF
+    border-radius: 16px
+    min-width: 240px
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15)
+    padding: 12px 0
+    opacity: 0
+    visibility: hidden
+    transform: translateY(-10px)
+    transition: all 0.3s ease
+    z-index: 1000
+
+    &.active
+        opacity: 1
+        visibility: visible
+        transform: translateY(0)
+
+    .user-dropdown-header
+        display: flex
+        align-items: center
+        gap: 12px
+        padding: 8px 16px 12px
+
+        .user-dropdown-avatar
+            width: 40px
+            height: 40px
+            border-radius: 50%
+            background: #E58411
+            color: #FFFFFF
+            display: flex
+            align-items: center
+            justify-content: center
+            font-size: 18px
+            font-weight: 700
+            flex-shrink: 0
+
+        .user-dropdown-name
+            font-family: $Gilroy-Bold
+            font-weight: 600
+            color: #1E2833
+            font-size: 14px
+
+        .user-dropdown-email
+            font-family: $Gilroy-Regular
+            font-size: 12px
+            color: #94a3b8
+
+    .user-dropdown-divider
+        height: 1px
+        background: #f1f5f9
+        margin: 4px 16px
+
+    .user-dropdown-item
+        font-family: $Gilroy-Regular
+        display: flex
+        align-items: center
+        gap: 10px
+        padding: 10px 16px
+        color: #1E2833
+        text-decoration: none
+        font-size: 14px
+        transition: background 0.2s ease
+        cursor: pointer
+
+        &:hover
+            background: #f8fafc
+
+        &.logout
+            color: #ef4444
+            border-top: 1px solid #f1f5f9
+            margin-top: 4px
+            padding-top: 12px
+
+            &:hover
+                background: #fef2f2
+
+
+/* ==========================================
+   СТРАНИЦА ЛОГИНА / РЕГИСТРАЦИИ
+   ========================================== */
+
+.auth-page
+    padding: 60px 0
+    min-height: 70vh
+    display: flex
+    justify-content: center
+    align-items: center
+    background: #f8fafc
+
+.auth-container
+    background: #FFFFFF
+    padding: 48px 40px
+    border-radius: 24px
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08)
+    width: 100%
+    max-width: 420px
+
+    h1
+        font-size: 28px
+        text-align: center
+        margin-bottom: 8px
+        color: #1E2833
+        font-family: $Gilroy-Bold
+
+    .subtitle
+        text-align: center
+        color: #94a3b8
+        margin-bottom: 32px
+        font-family: $Gilroy-Regular
+        font-size: 16px
+
+    .form-group
+        margin-bottom: 20px
+
+        label
+            display: block
+            font-size: 14px
+            font-weight: 500
+            color: #1E2833
+            margin-bottom: 6px
+            font-family: $Gilroy-Medium
+
+        input
+            width: 100%
+            padding: 12px 16px
+            border: 2px solid #e2e8f0
+            border-radius: 12px
+            font-size: 16px
+            transition: border-color 0.3s ease
+            box-sizing: border-box
+            font-family: $Gilroy-Regular
+
+            &:focus
+                outline: none
+                border-color: #E58411
+                box-shadow: 0 0 0 4px rgba(229, 132, 17, 0.1)
+
+    .btn-auth
+        width: 100%
+        padding: 14px
+        background: #E58411
+        color: #FFFFFF
+        border: none
+        border-radius: 12px
+        font-size: 16px
+        font-weight: 600
+        cursor: pointer
+        transition: background 0.3s ease
+        font-family: $Gilroy-Semibold
+
+        &:hover
+            background: #c96f0e
+
+        &:active
+            transform: scale(0.98)
+
+    .auth-error
+        padding: 12px
+        background: #fee2e2
+        color: #dc2626
+        border-radius: 8px
+        font-size: 14px
+        text-align: center
+        display: none
+        margin-bottom: 16px
+        font-family: $Gilroy-Regular
+
+    .auth-switch
+        text-align: center
+        margin-top: 16px
+        font-size: 14px
+        color: #94a3b8
+        font-family: $Gilroy-Regular
+
+        a
+            color: #E58411
+            text-decoration: none
+            font-weight: 500
+            cursor: pointer
+            font-family: $Gilroy-Medium
+
+            &:hover
+                text-decoration: underline
+
+    .form-row
+        display: grid
+        grid-template-columns: 1fr 1fr
+        gap: 16px
+
+/* ==========================================
+   ЛИЧНЫЙ КАБИНЕТ ПОЛЬЗОВАТЕЛЯ
+   ========================================== */
+
+.account-page
+    padding: 140px 0 80px
+    min-height: 70vh
+    background: #f8fafc
+
+.account-container
+    padding: 60px 0
+    max-width: 1000px
+    margin: 0 auto
+    display: grid
+    grid-template-columns: 250px 1fr
+    gap: 40px
+
+/* ==========================================
+   САЙДБАР
+   ========================================== */
+
+.account-sidebar
+    background: #F7F7F7
+    border-radius: 16px
+    padding: 32px 24px
+    height: fit-content
+    position: sticky
+    top: 100px
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06)
+
+    .avatar
+        width: 80px
+        height: 80px
+        border-radius: 50%
+        background: #E58411
+        display: flex
+        align-items: center
+        justify-content: center
+        color: #FFFFFF
+        font-size: 32px
+        font-weight: 700
+        margin: 0 auto 12px
+        font-family: $Gilroy-Bold
+
+    h3
+        text-align: center
+        margin: 0 0 4px
+        color: #1E2833
+        font-family: $Gilroy-Bold
+        font-size: 18px
+
+    .email
+        text-align: center
+        color: #94a3b8
+        font-size: 14px
+        margin-bottom: 20px
+        font-family: $Gilroy-Regular
+
+    .role-badge
+        display: block
+        text-align: center
+        background: #dbeafe
+        color: #2563eb
+        padding: 4px 12px
+        border-radius: 20px
+        font-size: 12px
+        font-weight: 500
+        margin-bottom: 24px
+        font-family: $Gilroy-Medium
+        text-transform: capitalize
+
+        &.admin
+            background: #fef3c7
+            color: #d97706
+
+    nav
+        display: flex
+        flex-direction: column
+        gap: 4px
+
+        .nav-link
+            display: block
+            padding: 10px 16px
+            border-radius: 8px
+            color: #1E2833
+            text-decoration: none
+            transition: background 0.2s ease
+            cursor: pointer
+            font-family: $Gilroy-Medium
+            font-size: 14px
+
+            &:hover
+                background: #ffffff
+
+            &.active
+                background: #ffffff
+                color: #E58411
+
+            &.logout
+                color: #ef4444
+                border-top: 1px solid #e2e8f0
+                margin-top: 8px
+                padding-top: 16px
+
+                &:hover
+                    background: #fef2f2
+
+/* ==========================================
+   КОНТЕНТ
+   ========================================== */
+
+.account-content  
+    background: #F7F7F7
+    border-radius: 16px
+    padding: 32px
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06)
+
+    .tab-content
+        display: none
+
+        &.active
+            display: block
+
+    h2
+        margin: 0 0 24px
+        font-size: 24px
+        font-family: $Gilroy-Bold
+        color: #1E2833
+
+/* ==========================================
+   ПРОФИЛЬ
+   ========================================== */
+
+.profile-field
+    margin-bottom: 16px
+
+    label
+        display: block
+        font-size: 14px
+        font-weight: 600
+        color: #64748b
+        margin-bottom: 4px
+        font-family: $Gilroy-Medium
+
+    .value
+        font-size: 18px
+        color: #1E2833
+        font-family: $Gilroy-Regular
+
+.btn-change-password
+    padding: 10px 24px
+    background: #E58411
+    color: #FFFFFF
+    border: none
+    border-radius: 8px
+    cursor: pointer
+    font-size: 14px
+    font-weight: 500
+    transition: background 0.3s ease
+    margin-top: 16px
+    font-family: $Gilroy-Medium
+
+    &:hover
+        background: #c96f0e
+
+/* ==========================================
+   ФОРМА СМЕНЫ ПАРОЛЯ
+   ========================================== */
+
+.password-form
+    margin-top: 20px
+    padding-top: 20px
+    border-top: 1px solid #e2e8f0
+    display: none
+
+    &.active
+        display: block
+
+    .form-group
+        margin-bottom: 16px
+
+        label
+            display: block
+            font-size: 14px
+            font-weight: 500
+            color: #1E2833
+            margin-bottom: 4px
+            font-family: $Gilroy-Medium
+
+        input
+            width: 100%
+            max-width: 300px
+            padding: 10px 14px
+            border: 2px solid #e2e8f0
+            border-radius: 8px
+            font-size: 14px
+            transition: border-color 0.3s ease
+            font-family: $Gilroy-Regular
+            box-sizing: border-box
+
+            &:focus
+                outline: none
+                border-color: #E58411
+
+    .btn-save-password
+        padding: 10px 24px
+        background: #E58411
+        color: #FFFFFF
+        border: none
+        border-radius: 8px
+        cursor: pointer
+        font-size: 14px
+        font-weight: 500
+        font-family: $Gilroy-Medium
+        transition: background 0.3s ease
+
+        &:hover
+            background: #c96f0e
+
+    .btn-cancel-password
+        padding: 10px 24px
+        background: #f1f5f9
+        color: #64748b
+        border: none
+        border-radius: 8px
+        cursor: pointer
+        font-size: 14px
+        font-family: $Gilroy-Medium
+        margin-left: 8px
+        transition: background 0.3s ease
+
+        &:hover
+            background: #e2e8f0
+
+/* ==========================================
+   ЗАКАЗЫ
+   ========================================== */
+
+.order-card
+    border: 1px solid #e2e8f0
+    border-radius: 12px
+    padding: 16px 20px
+    margin-bottom: 16px
+
+    .order-header
+        display: flex
+        justify-content: space-between
+        align-items: center
+        margin-bottom: 12px
+
+        .order-id
+            font-weight: 600
+            color: #1E2833
+            font-family: $Gilroy-Semibold
+            font-size: 14px
+
+        .order-status
+            padding: 4px 12px
+            border-radius: 20px
+            font-size: 12px
+            font-weight: 500
+            color: #FFFFFF
+            font-family: $Gilroy-Medium
+            text-transform: capitalize
+
+            &.pending
+                background: #f59e0b
+
+            &.processing
+                background: #3b82f6
+
+            &.shipped
+                background: #8b5cf6
+
+            &.delivered
+                background: #22c55e
+
+            &.cancelled
+                background: #ef4444
+
+    .order-items
+        font-size: 14px
+        color: #64748b
+        margin-bottom: 8px
+        font-family: $Gilroy-Regular
+
+    .order-total
+        font-weight: 700
+        font-size: 18px
+        color: #E58411
+        font-family: $Gilroy-Bold
+
+    .order-date
+        font-size: 13px
+        color: #94a3b8
+        font-family: $Gilroy-Regular
+
+.empty-state
+    text-align: center
+    padding: 60px 20px
+    color: #94a3b8
+
+    p
+        font-size: 16px
+        font-family: $Gilroy-Regular
+
+    .btn-primary
+        display: inline-block
+        margin-top: 16px
+        padding: 12px 30px
+        background: #E58411
+        color: #FFFFFF
+        border-radius: 8px
+        text-decoration: none
+        font-family: $Gilroy-Medium
+        transition: background 0.3s ease
+
+        &:hover
+            background: #c96f0e
+
+
+// ==========================================
+// АДАПТИВ
+// ==========================================
+@media (min-width: 1920px) 
+    .panto 
+        position: relative
+        height: 1200px // или другая высота для больших экранов
+        padding-top: 120px // можно увеличить отступы
+        background-image: url(../image/background.png)
+        background-repeat: no-repeat
+        background-position: bottom
+        background-size: cover
+
+    .panto-hotspots
+        .hotspot
+            &:nth-child(1)
+                top: 58% 
+                left: 20%
+
+            &:nth-child(2)
+                top: 61% 
+                left: 7%
+
+            &:nth-child(3)
+                top: 67% 
+                left: 55%
+
+            &:nth-child(4)
+                top: 71% 
+                left: 95%
+    
+@media (min-width: 1781px) and (max-width: 1919px)
+    .panto
+        background-size: cover
+
+    .panto-hotspots
+        .hotspot
+            &:nth-child(1)
+                top: 48% 
+                left: 21%
+
+            &:nth-child(2)
+                top: 54% 
+                left: 7%
+
+            &:nth-child(3)
+                top: 59% 
+                left: 55%
+
+            &:nth-child(4)
+                top: 66% 
+                left: 95%
+
+@media (min-width: 1601px) and (max-width: 1780px)
+    .panto
+        background-size: cover
+
+    .panto-hotspots
+        .hotspot
+            &:nth-child(1)
+                top: 55% 
+                left: 21%
+
+            &:nth-child(2)
+                top: 61% 
+                left: 7%
+
+            &:nth-child(3)
+                top: 65% 
+                left: 55%
+
+            &:nth-child(4)
+                top: 72% 
+                left: 95%
+
+@media (min-width: 1501px) and (max-width: 1600px)
+    .panto
+        background-size: cover
+
+    .panto-hotspots
+        .hotspot
+            &:nth-child(1)
+                top: 58% 
+                left: 21%
+
+            &:nth-child(2)
+                top: 63% 
+                left: 7%
+
+            &:nth-child(3)
+                top: 65% 
+                left: 55%
+
+            &:nth-child(4)
+                top: 72% 
+                left: 95%
+
+@media (min-width: 1441px) and (max-width: 1500px)
+    .panto
+        background-size: cover
+
+    .panto-hotspots
+        .hotspot
+            &:nth-child(1)
+                top: 60% 
+                left: 21%
+
+            &:nth-child(2)
+                top: 65% 
+                left: 7%
+
+            &:nth-child(3)
+                top: 69% 
+                left: 55%
+
+            &:nth-child(4)
+                top: 74% 
+                left: 95%
+
+@media (min-width: 1201px) and (max-width: 1360px)
+    .panto-hotspots
+            .hotspot
+                &:nth-child(1)
+                    top: 69% 
+                    left: 18%
+
+                &:nth-child(2)
+                    top: 72% 
+                    left: 4%
+
+                &:nth-child(3)
+                    top: 75% 
+                    left: 55%
+
+                &:nth-child(4)
+                    top: 79% 
+                    left: 94%
+
+@media (max-width: 1200px)
+    .panto
+        position: relative
+        height: 1084px
+        padding-top: 100px
+        background-image: url(../image/background.png)
+        background-repeat: no-repeat
+        background-position: bottom
+        background-size: cover
+        .panto-hotspots 
+            display: none
+    h1
+        font-size: 72px
+
+    .container
+        padding: 0 60px
+
+    .choose
+        .container
+            flex-direction: column
+            gap: 30px
+        h2
+            display: none
+        .choose-title-adapt
+            display: block
+
+    .provide-info
+        padding-right: 0
+        h2
+            font-size: 32px
+
+    .provide-desc 
+        .provide-img 
+            width: 40%
+
+
+    .materials-info
+        padding: 30px 0 0 0
+        h2
+            font-size: 32px
+
+    .materials 
+        .materials-desc 
+            .container 
+                .materials-info 
+                    padding-top: 0
+
+                    h2
+                        padding-right: 0
+                        font-size: 32px
+
+    .testimonials
+        .testimonial-card-info
+            width: 100%
+            margin: 0 18px 18px
+            padding: 20px 0 0
+            background-image: url(../image/review/back-review.svg)
+            background-repeat: no-repeat
+            background-position: bottom
+            background-size: cover
+            border-radius: 18px
+
+        .testimonial-slide
+            flex: 0 0 calc(50% - 15px)
+
+        .testimonials-btn
+            width: 44px
+            height: 44px
+            &.prev
+                left: 4%
+            &.next
+                right: 4%
+
+    .slider
+        padding: 0
+
+        .slider-btn
+            &.prev
+                left: -1%
+            &.next
+                right: -1%
+
+    .values-grid,
+    .team-grid,
+    .related-grid
+        grid-template-columns: repeat(2, 1fr)
+
+    .about-story .about-grid
+        flex-direction: column
+
+    .contact-grid
+        flex-direction: column
+
+    .shop-layout
+        flex-direction: column
+
+    .shop-filters
+        flex: 1
+
+    .products-grid
+        grid-template-columns: repeat(2, 1fr)
+
+    .product-detail-grid
+        flex-direction: column
+
+    .reviews-page .reviews-grid
+        grid-template-columns: repeat(2, 1fr)
+
+@media (max-width: 1024px)
+    .provide-desc, .materials
+        gap: 20px
+
+        .provide-img, .materials-img
+            img
+                width: 100%
+        
+        .provide-info
+            padding-top: 50px
+        
+        .materials-info
+            padding-top: 0
+
+    footer 
+        .container-footer-info   
+            gap: 50px 
+
+@media (max-width: 992px)
+    .burger-menu
+        display: flex
+        flex-direction: column
+        justify-content: space-between
+        width: 28px
+        height: 20px
+        background: none
+        border: none
+        cursor: pointer
+        padding: 0
+        z-index: 1001
+
+        span
+            display: block
+            width: 100%
+            height: 2px
+            background: #FFFFFF
+            border-radius: 2px
+            transition: all 0.3s ease
+            transform-origin: center
+
+        &.active
+            span:nth-child(1)
+                transform: translateY(9px) rotate(45deg)
+            
+            span:nth-child(2)
+                opacity: 0
+                transform: scaleX(0)
+            
+            span:nth-child(3)
+                transform: translateY(-9px) rotate(-45deg)
+
+    // Навигация - выезжает справа
+    .nav
+        position: fixed
+        top: 0
+        right: -100%
+        width: 280px
+        max-width: 75%
+        height: 100vh
+        background: #1E2833
+        padding: 80px 30px 30px
+        transition: right 0.4s ease
+        flex-direction: column
+        align-items: flex-start
+        gap: 16px
+        z-index: 1000
+        overflow-y: auto
+        box-shadow: -4px 0 20px rgba(0, 0, 0, 0.2)
+
+        &.active
+            right: 0
+
+        // Ссылки в меню
+        a
+            color: #FFFFFF !important
+            font-size: 18px
+            text-decoration: none
+            padding: 8px 0
+            transition: color 0.3s ease
+
+            &:hover
+                color: #E58411 !important
+
+            svg path
+                fill: #FFFFFF !important
+
+        // Выпадающий список в мобильном меню
+        .dropdown
+            width: 100%
+
+            .dropdown-trigger
+                color: #FFFFFF !important
+                font-size: 18px
+                padding: 8px 0
+                display: flex
+                align-items: center
+                gap: 8px
+                pointer-events: none
+
+                svg path
+                    fill: #FFFFFF !important
+
+                svg
+                    display: none
+
+            .dropdown-menu
+                position: static
+                background: transparent
+                box-shadow: none
+                padding: 8px 0 8px 20px
+                border-radius: 0
+                opacity: 1 !important
+                visibility: visible !important
+                transform: none !important
+                display: block
+                max-height: 300px
+                overflow: hidden
+                transition: max-height 0.3s ease
+                margin-top: 0
+
+                li
+                    a
+                        color: rgba(255, 255, 255, 0.7) !important
+                        font-size: 16px
+                        padding: 6px 0
+                        border-bottom: none
+
+                        &:hover
+                            color: #E58411 !important
+                            background: transparent
+
+                        &::after
+                            display: none
+
+    // Затемнение фона при открытом меню
+    body.menu-open
+        overflow: hidden
+
+        &::after
+            content: ''
+            position: fixed
+            top: 0
+            left: 0
+            width: 100%
+            height: 100%
+            background: rgba(0, 0, 0, 0.5)
+            z-index: 999
+            animation: fadeIn 0.3s ease
+
+    // Цвет бургера при скролле
+    .header.scrolled
+        .burger-menu span
+            background: #1E2833
+
+        .burger-menu.active span
+            background: #1E2833
+
+        .header-actions .busket svg path
+            fill: #1E2833
+
+    // Шапка на мобилках
+    .header
+        padding: 12px 0
+
+        .container
+            padding: 0 16px
+
+        .logo a
+            font-size: 20px
+
+    // Корзина на мобилках
+    .header-actions
+        gap: 30px
+
+        .busket svg
+            width: 22px
+            height: 25px
+
+        .cart-badge
+            width: 18px
+            height: 18px
+            font-size: 10px
+            top: -6px
+            right: 33px
+
+    // Корзина остается видимой всегда
+    .busket
+        display: flex !important
+
+    // Хедер при скролле
+    .header.scrolled
+        .burger-menu span
+            background: #E58411
+
+        .burger-menu.active span
+            background: #E58411
+
+        .header-actions .busket svg path
+            fill: #E58411
+
+        .header-actions .busket:hover svg path
+            fill: #E58411
+
+    .slider
+        padding: 0 35px
+        max-width: 765px
+
+    .provide-desc 
+        .provide-img 
+            margin-right: 0
+    
+
+    .testimonials
+        .testimonial-slide
+            flex: 0 0 calc(50% - 15px)
+ 
+@media (max-width: 768px)
+    h1 
+        font-size: 48px
+
+    .panto_desc p 
+        font-family: "Gilroy-Regular", sans-serif
+        font-size: 18px
+    
+    .container
+        padding: 0 30px
+
+    .choose-cards 
+        flex-wrap: wrap
+        justify-content: space-between
+        .choose-card 
+            p 
+                width: 100%
+
+    .slider
+        padding: 0 30px
+        max-width: 500px
+
+        .slider-btn
+            width: 32px
+            height: 32px
+
+            &.prev
+                left: 5px
+            &.next
+                right: 5px
+
+    .provide-desc
+        gap: 0px
+        flex-direction: column
+
+        .provide-img
+            padding: 0 30px 0 0
+
+        .provide-info
+            padding-right: 0
+            padding-top: 0
+            padding-left: 0
+            max-width: 100%
+
+    .materials
+        flex-direction: column-reverse
+        gap: 0
+        
+        .materials-info 
+            padding: 0 0 0 0
+            max-width: 100%
+
+        .materials-desc 
+            .container 
+                max-width: 1440px
+                margin: 0 auto
+                padding: 0 30px
+
+    .values-grid,
+    .team-grid,
+    .related-grid,
+    .products-grid
+        grid-template-columns: 1fr
+
+    .about-stats
+        flex-direction: column
+        gap: 20px
+
+    .page-hero
+        padding: 140px 0 60px
+        h1
+            font-size: 40px
+
+    .contact-form
+        padding: 30px 20px
+
+    .product-images .product-main-image img
+        height: 250px
+
+    .product-info-detail h1
+        font-size: 28px
+
+    .product-actions
+        flex-direction: column
+        .btn-add-to-cart
+            width: 100%
+        .btn-wishlist
+            width: 100%
+            height: 48px
+
+    .shop-header
+        flex-direction: column
+        gap: 12px
+        align-items: flex-start
+
+    .shop-filters
+        padding: 20px
+
+    .testimonials
+        .testimonial-slide
+            flex: 0 0 100%
+        .testimonials-container
+            margin: 0 35px
+        .testimonials-btn
+            width: 36px
+            height: 36px
+            &.prev
+                left: 5%
+            &.next
+                right: 5%
+        .testimonial-card
+            height: 420px
+
+    .container-footer-info
+        flex-wrap: wrap
+
+
+    footer
+        .container-footer
+            padding: 0 30px
+            
+            .container-footer-info-description 
+                width: 100%
+                margin: 0
+
+    .page-hero
+        padding: 100px 0 40px
+
+        h1
+            font-size: 32px
+
+    .page-content
+        padding: 40px 0 60px
+
+    .content-wrapper h2
+        font-size: 26px
+
+    .services-grid
+        grid-template-columns: 1fr
+
+
+    .input-wrapper
+        .input-with-svg
+            padding: 14px 50px 14px 18px
+            font-size: 14px
+
+        .input-icon
+            right: 6px
+
+            svg
+                width: 32px
+                height: 32px
+
+    .search-suggestions
+        top: calc(100% + 10px)
+        max-height: 300px
+        border-radius: 12px
+
+        .suggestion-item
+            padding: 8px 14px
+            gap: 10px
+
+            img
+                width: 32px
+                height: 32px
+
+            .suggestion-info
+                .suggestion-name
+                    font-size: 13px
+
+                .suggestion-price
+                    font-size: 13px
+
+    .cart-modal
+        width: 95%
+        max-height: 90vh
+        border-radius: 16px
+
+        .cart-modal-body
+            padding: 12px 16px
+            max-height: 300px
+
+        .cart-item
+            gap: 12px
+            padding: 10px 0
+
+            .cart-item-image
+                width: 48px
+                height: 48px
+
+            .cart-item-info
+                .cart-item-name
+                    font-size: 13px
+
+        .cart-modal-footer
+            padding: 12px 16px 16px
+
+            .cart-total
+                .cart-total-price
+                    font-size: 18px
+
+            .btn-checkout
+                padding: 12px
+                font-size: 14px
+
+    .reviews-page .reviews-grid
+        grid-template-columns: 1fr
+
+    .reviews-hero
+        padding: 140px 0 60px
+        h1
+            font-size: 40px
+
+    .user-dropdown
+        right: -40px
+        min-width: 200px
+
+        .user-dropdown-header
+            flex-direction: column
+            text-align: center
+
+            .user-dropdown-avatar
+                width: 48px
+                height: 48px
+                font-size: 22px
+
+    .header-actions
+        gap: 12px
+
+    .user-icon svg
+        width: 20px
+        height: 20px
+    .account-container
+        grid-template-columns: 1fr
+        padding: 0 16px
+
+    .account-sidebar
+        position: static
+        padding: 24px 16px
+
+        .avatar
+            width: 60px
+            height: 60px
+            font-size: 24px
+
+    .account-content
+        padding: 20px 16px
+
+    .order-card
+        padding: 12px 16px
+
+        .order-header
+            flex-direction: column
+            align-items: flex-start
+            gap: 8px
+
+    .password-form .form-group input
+        max-width: 100%
+
+@media (max-width: 600px) 
+    .provide-desc 
+        .provide-img 
+            width: 100%
+
+    .provide-info 
+        h2
+            font-size: 28px
+            line-height: 28px     
+
+        .provide-info__exper 
+            font-size: 16px
+        p
+            font-size: 16px
+
+    .materials 
+        .materials-desc 
+            .materials-img 
+                width: 100%
+                margin-left: 0
+
+            .container 
+                .materials-info 
+                    h2 
+                        font-size: 28px
+                        line-height: 28px  
+
+@media (max-width: 576px)
+    .container
+        padding: 0 20px
+
+    h1
+        font-size: 40px
+
+    h2
+        font-size: 28px
+
+    .nav
+        width: 85%
+
+        a
+            font-size: 18px
+
+    .header-actions
+        gap: 15px
+
+    .burger-menu
+        width: 24px
+        height: 17px
+
+        span
+            height: 2px
+
+        &.active span:nth-child(1)
+            transform: translateY(7.5px) rotate(45deg)
+
+        &.active span:nth-child(3)
+            transform: translateY(-7.5px) rotate(-45deg)
+
+    .header-actions
+
+        .cart-badge
+            right: 33px
+
+
+    .busket svg
+        width: 22px
+        height: 25px
+
+    .slider
+        padding: 0 30px
+        max-width: 400px
+
+        .slider-btn
+            width: 32px
+            height: 32px
+
+            &.prev
+                left: 5px
+            &.next
+                right: 5px
+
+    .testimonials
+        .testimonials-container
+            margin: 0 25px
+        .testimonials-btn
+            width: 32px
+            height: 32px
+        .testimonial-card
+            height: 380px
+            .testimonial-text
+                padding: 0 20px
+                font-size: 13px
+            .testimonial-card-info
+                margin: 0 12px 12px
+                &__img img
+                    width: 50px
+                    height: 50px
+
+    .materials 
+        .materials-desc 
+            .container 
+                padding: 0px 20px
+    
+@media (max-width: 480px)
+    .input-wrapper
+        .input-with-svg
+            padding: 12px 44px 12px 16px
+            font-size: 13px
+            border-radius: 30px
+
+        .input-icon
+            svg
+                width: 28px
+                height: 28px
+
+    .search-suggestions
+        .suggestion-item
+            padding: 6px 12px
+
+            .suggestion-info
+                flex-direction: column
+                align-items: flex-start
+                gap: 2px
+
+                .suggestion-price
+                    font-size: 12px
+
+    .auth-container
+        padding: 32px 24px
+
+        .form-row
+            grid-template-columns: 1fr
+
+    .auth-page
+        padding: 120px 0 40px
+
+    .account-page
+        padding: 100px 0 40px
+
+    .account-content
+        padding: 16px
+
+        h2
+            font-size: 20px
+
+    .profile-field .value
+        font-size: 14px
+
+    .btn-change-password
+        width: 100%
+        text-align: center
+
+@media (max-width: 425px)
+    .container
+        padding: 0 15px
+
+    .panto
+        height: 800px
+        h1
+            font-size: 32px
+            padding: 20px 0 0 
+        .panto_desc p
+            font-size: 16px
+
+    .header
+        padding: 20px 0
+        .container
+            flex-wrap: wrap
+            gap: 10px
+        .logo a
+            font-size: 22px
+        .nav
+            gap: 10px
+            a
+                font-size: 14px
+
+    .choose, .products, .provide, .materials, .testimonials
+        padding: 40px 0
+
+    .provide-info 
+        h2
+            font-size: 28px
+            line-height: 28px     
+
+        .provide-info__exper 
+            font-size: 16px
+        p
+            font-size: 16px
+
+
+    .choose-card 
+        p 
+            width: 100%
+
+    .provide-desc 
+        .provide-img 
+            padding: 0 15px 0 0
+
+        .provide-info 
+            padding-right: 0
+            padding-left: 0
+
+    .materials 
+        .materials-info 
+            padding: 0 
+            h2
+                font-size: 28px   
+                line-height: 28px            
+
+        .materials-desc
+            .container 
+                padding: 0 15px
+
+            .materials-info 
+                h2 
+                    font-size: 28px
+                    line-height: 28px
+
+    
+    
+
+
+
+    .slider  
+        max-width: 375px
+        padding: 0 15px
+        .slide 
+            padding: 0
+    
+    .tabs
+        margin-bottom: 30px
+
+    .view_all a 
+        padding: 8px 30px
+        font-size: 16px
+
+    .testimonials
+        h2 
+            margin-bottom: 20px
+        .testimonials-info__material
+            font-size: 16px
+            margin: 0
+        .testimonials-info-link
+            margin-top: 30px
+            margin-bottom: 0
+            a
+                padding: 8px 30px
+                font-size: 16px
+                width: 221px
+
+        .testimonials-slider 
+            padding: 0
+
+            .testimonials-container 
+                margin: 0
+
+        .testimonial-card
+            height: 340px
+            .testimonial-text
+                font-size: 12px
+                padding: 0 15px
+            .testimonial-card-info
+                background-position: top
+                &__img img
+                    width: 40px
+                    height: 40px
+                &-name h4
+                    font-size: 16px
+
+        .testimonials-btn.next 
+            right: 0
+
+        .testimonials-btn.prev 
+            left: 0
+
+
+        .review-modal 
+            background: #FFFFFF
+            padding: 20px
+    
+
+    footer 
+        .container-footer 
+            padding: 0 15px
+
+            &-info 
+                padding: 40px 0
+                gap: 30px
+
+            &-link 
+                justify-content: space-between
+                flex-direction: column
+                gap: 20px
+                padding-bottom: 40px
+
+@media (max-width: 375px) 
+    .slider 
+        max-width: 320px
+        padding: 0 15px
+
+@media (max-width: 320px) 
+    .slider 
+        max-width: 310px
+        padding: 0 15px
+
+

@@ -10,6 +10,7 @@ import { loadProductsForPage } from './loaders/products-loader.js';
 import { loadReviewsForPage } from './loaders/reviews-loader.js';
 import { initSearchWithSuggestions } from './search.js';
 import { openCart, addToCart, updateCartBadge } from './cart.js';
+import { initUserMenu } from './user-menu.js';
 
 // ==========================================
 // ТОЧКА ВХОДА
@@ -25,6 +26,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         // 1. ИНИЦИАЛИЗАЦИЯ UI КОМПОНЕНТОВ
         initProductSliders();
         initTestimonialsSlider();
+        initUserMenu();
 
         const reviewModal = initReviewModal();
         console.log('✅ UI Components initialized');
@@ -66,6 +68,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         // 6. ПОИСК НА ГЛАВНОЙ 
         initSearchWithSuggestions();
+
+        initUserMenu();
 
         // 7. ОБРАБОТКА ФОРМ
         const reviewForm = document.getElementById('reviewForm');
