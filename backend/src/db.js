@@ -71,10 +71,22 @@ async function initTables() {
       customer_name TEXT NOT NULL,
       customer_email TEXT,
       customer_phone TEXT,
+      shipping_address TEXT,
+      order_notes TEXT,
+      user_id INTEGER,
       status TEXT DEFAULT 'pending',
-      created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
     )
   `);
+
+  try {
+    await db.exec(`ALTER TABLE orders ADD COLUMN user_id INTEGER`);
+    console.log('✅ user_id column added to orders');
+  } catch (e) {
+    // Колонка уже существует
+    console.log('ℹ️ user_id column already exists');
+  }
 
   console.log('🔨 Creating database indexes for performance...');
 
@@ -103,6 +115,29 @@ async function initTables() {
     await seedAllProducts();
     await seedReviews();
     console.log('✅ Database seeded successfully!');
+  }
+
+  // Добавьте в функцию initTables() после создания таблицы orders:
+
+  await db.exec(`
+    CREATE TABLE IF NOT EXISTS users (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      email TEXT UNIQUE NOT NULL,
+      password TEXT NOT NULL,
+      name TEXT NOT NULL,
+      role TEXT DEFAULT 'user',
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    )
+  `);
+
+  // Создаем админа по умолчанию
+  const adminExists = await db.get('SELECT * FROM users WHERE email = ?', 'admin@panto.com');
+  if (!adminExists) {
+    await db.run(
+      'INSERT INTO users (email, password, name, role) VALUES (?, ?, ?, ?)',
+      ['admin@panto.com', 'admin123', 'Administrator', 'admin']
+    );
+    console.log('👑 Admin user created: admin@panto.com / admin123');
   }
 
   console.log('✅ All tables ready');
