@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>My Account | Panto</title>
+</head>
+
+<body>
+    <div id="header-placeholder"></div>
+
+    <main>
+        <!-- Hero -->
+        <section class="page-hero account-hero">
+            <div class="container">
+                <h1>My Account</h1>
+                <p>Manage your profile and orders</p>
+            </div>
+        </section>
+
+        <!-- Account Content -->
+        <section class="account-section">
+            <div class="container">
+                <div class="account-container">
+                    <!-- Sidebar -->
+                    <aside class="account-sidebar" id="accountSidebar">
+                        <div class="avatar" id="userAvatar">U</div>
+                        <h3 id="userName">User</h3>
+                        <div class="email" id="userEmail">user@example.com</div>
+                        
+                        <nav>
+                            <a class="nav-link active" data-tab="profile">Profile</a>
+                            <a class="nav-link" data-tab="orders">My Orders</a>
+                            <a class="nav-link logout" id="logoutBtn">Logout</a>
+                        </nav>
+                    </aside>
+
+                    <!-- Content -->
+                    <div class="account-content">
+                        <!-- Profile -->
+                        <div class="tab-content active" id="tab-profile">
+                            <h2>Profile</h2>
+                            <div class="profile-field">
+                                <label>Full Name</label>
+                                <div class="value" id="profileName">—</div>
+                            </div>
+                            <div class="profile-field">
+                                <label>Email</label>
+                                <div class="value" id="profileEmail">—</div>
+                            </div>
+                            <div class="profile-field">
+                                <label>Member since</label>
+                                <div class="value" id="profileDate">—</div>
+                            </div>
+                            <button class="btn-change-password" onclick="togglePasswordForm()">Change Password</button>
+                            
+                            <div class="password-form" id="passwordForm">
+                                <div class="form-group">
+                                    <label>New Password</label>
+                                    <input type="password" id="newPassword" placeholder="Min 4 characters" minlength="4">
+                                </div>
+                                <div class="form-group">
+                                    <label>Confirm Password</label>
+                                    <input type="password" id="confirmPassword" placeholder="Confirm new password" minlength="4">
+                                </div>
+                                <button class="btn-save-password" onclick="changePassword()">Save Password</button>
+                                <button class="btn-cancel-password" onclick="togglePasswordForm()">Cancel</button>
+                            </div>
+                        </div>
+
+                        <!-- Orders -->
+                        <div class="tab-content" id="tab-orders">
+                            <h2>My Orders</h2>
+                            <div id="ordersList">
+                                <div class="empty-state"><p>Loading orders...</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <button id="scrollTopBtn" class="scroll-top">
+        <svg width="27" height="27" viewBox="0 0 27 27" fill="none">
+            <path d="M13.4789 21.7393L13.4789 4.52918M19.3485 10.3987C16.4935 8.84176 13.4789 4.52918 13.4789 4.52918C13.4789 4.52918 10.2707 9.40747 7.60938 10.3987" stroke="white" stroke-width="2.17391" stroke-linecap="square"/>
+        </svg>
+    </button>
+
+    <script type="module" src="js/account.js"></script>
+</body>
+
+</html>

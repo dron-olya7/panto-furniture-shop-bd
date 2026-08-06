@@ -21,6 +21,15 @@ export async function loadPartials() {
             console.log('✅ Header loaded successfully');
             
             initBurgerMenu();
+            
+            // ✅ ДОБАВЛЯЕМ ИНИЦИАЛИЗАЦИЮ МЕНЮ ПОЛЬЗОВАТЕЛЯ
+            try {
+                const { initUserMenu } = await import('../user-menu.js');
+                initUserMenu();
+                console.log('✅ User menu initialized');
+            } catch (error) {
+                console.warn('⚠️ User menu not initialized:', error);
+            }
         } else {
             console.warn('⚠️ Header placeholder not found');
         }

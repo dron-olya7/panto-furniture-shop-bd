@@ -5,6 +5,7 @@ import { loadPartials } from './loaders/loader.js';
 import { getCart, saveCart, updateCartBadge, openCart, renderCart } from './cart.js';
 import { api } from './utils/api.js';
 
+
 // Делаем функции глобальными
 window.openCart = openCart;
 window.pendingRemoveId = null;
@@ -154,6 +155,8 @@ document.addEventListener('DOMContentLoaded', async function () {
         console.log('✅ All partials loaded');
 
         loadCartSummary();
+
+  
 
         const scrollBtn = document.getElementById('scrollTopBtn');
         if (scrollBtn) {
