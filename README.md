@@ -58,7 +58,7 @@ Panto — это полноценный интернет-магазин мебе
 
 ```bash
 git clone https://github.com/dron-olya7/panto-furniture-shop-bd.git
-cd panto-furniture-shop
+cd panto-furniture-shop-bd
 ```
 
 ### 2. Установка зависимостей
