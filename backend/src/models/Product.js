@@ -98,6 +98,32 @@ class Product {
     const result = await db.get(sql, params);
     return result.count;
   }
+
+  static async create(data) {
+    const db = await getDb();
+    const { name, category, price, old_price, image, description, badge, in_stock } = data;
+    const result = await db.run(`
+      INSERT INTO products (name, category, price, old_price, image, description, badge, in_stock)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    `, [name, category, price, old_price || null, image || null, description || null, badge || null, in_stock !== undefined ? in_stock : 1]);
+    return this.findById(result.lastID);
+  }
+
+  static async update(id, data) {
+    const db = await getDb();
+    const { name, category, price, old_price, image, description, badge, in_stock } = data;
+    await db.run(`
+      UPDATE products 
+      SET name = ?, category = ?, price = ?, old_price = ?, image = ?, description = ?, badge = ?, in_stock = ?
+      WHERE id = ?
+    `, [name, category, price, old_price || null, image || null, description || null, badge || null, in_stock !== undefined ? in_stock : 1, id]);
+    return this.findById(id);
+  }
+
+  static async delete(id) {
+    const db = await getDb();
+    await db.run('DELETE FROM products WHERE id = ?', id);
+  }
 }
 
 module.exports = Product;
